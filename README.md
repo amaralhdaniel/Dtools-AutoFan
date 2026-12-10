@@ -34,3 +34,12 @@ Three distinct modes: Auto (SB) — calculated based on targets, lithography, XM
 Unified emergency safety system active across AutoFan, Manual, and SYSCON modes: automatic "black box" logging at 80 °C, pre-emptive throttling at 81.5 °C, system shutdown (confirmed by a second reading) at 83 °C, PID-based recovery, and error handling for one or two faulty sensors
 Maintains global clock settings while allowing per-game clock configuration (via AUTOFAN_CLOCKS.txt, indexed by TitleID, PS1, or PS2), with a watchdog to prevent silent clock reversion
 Unified configuration panel at /setup.ps3 (supporting partial saves without a full reload), an "Engine Setup" tab (P8), a status view at /cpursx.ps3 (displaying two lines of data and safety counters), an in-game overlay (triggered by SELECT+START), and the ability to suppress intrusive LED blinking and system popups
+
+
+<img width="1762" height="907" alt="01" src="https://github.com/user-attachments/assets/8436f0fc-fced-4fe9-abf2-bfea12c4e146" />
+<img width="1722" height="1055" alt="02" src="https://github.com/user-attachments/assets/9c341af4-fbc6-44bb-8f64-7a86ca422576" />
+<img width="3508" height="1459" alt="Gow_Asc_" src="https://github.com/user-attachments/assets/f4b1704f-6be5-4e6f-9de9-8f8523dd31bc" />
+<img width="1280" height="960" alt="XMB" src="https://github.com/user-attachments/assets/0f2205ac-b235-47be-823d-7823e9fbafe4" />
+<img width="3508" height="3688" alt="Gow_Asc" src="https://github.com/user-attachments/assets/70c2b760-8edc-4a60-a6bd-786683208f5c" />
+
+
