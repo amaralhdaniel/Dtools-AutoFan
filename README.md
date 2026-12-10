@@ -1,3 +1,5 @@
+Read carefully and see how to install it in the Discussions section. If all of this is too new for you, leave your question in Discussions or ask someone for help.
+
 Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50e,
 
 Designed to replace the PlayStation 3's native thermal control with 4 Modular Thermal Control Engines, 1 Hz closed-loop architecture featuring high-resolution telemetry, hardware detection, and unified thermal protection.
