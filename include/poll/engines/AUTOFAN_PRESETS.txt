@@ -1,0 +1,26 @@
+# AUTOFAN_PRESETS.txt - Presets e Configuracao Dtools AutoFan (ps3-DTOOLS Lite r18)
+# embed_sha=545211EF
+# @DEF owner=1;modo=3;engine_nome=FLC;alvo_xmb=68.75;alvo_cell=69.75;alvo_rsx=69.75;tol=2.00;boost_max=25.1
+# @DEF piso_modo=1;piso_pct=25.5;alvo_var=1;ps2_modo=0;ps2_fan=28.6;kiss_purge=1;purge_jogo_s=120;purge_xmb_s=30;gravar_logs=1
+# @DEF manual_pct=35.0;manual_ingame=0.0;clock_por_jogo=0;gpu_xmb=400;vram_xmb=500;gpu_jogo=450;vram_jogo=700
+# @DEF emerg_nome=PID;emerg_temp=80.00;emerg_desl=83.00;emerg_teste=0;emerg_atuar=1;emerg_desl_en=1
+# nome;xmb;cell;rsx;tol;boost;ps2;ps2_man;padrao;purge_jogo;purge_xmb
+P64+6;66.75;69.75;69.75;2.00;25.1;0.0;0;0;120;30
+P66+4;68.75;69.75;69.75;2.00;25.1;0.0;0;1;120;30
+# @P8CFG PLI=400,225,450,22,29,42,62,10;0;0x0F;0
+# @P8CFG TSM=125,75,2,1,4,10,200,5;0;0x1B;0
+# @P8CFG FLC=250,300,120,40,45,12,75,20;0;0x1F;0
+# @P8CFG PID=400,28,18,220,100,25,75,5;0;0x7B;0
+
+# Embedded P8 presets (# @P8 ENG;NAME;p0,p1,p2,p3,p4,p5,p6,p7;bias_C;mods_hex)
+# @P8 PID;Default;400,28,18,220,100,25,75,5;0.00;0x7B
+# @P8 PID;Smooth;550,18,10,40,20,20,70,8;0.25;0x57
+# @P8 PID;Classic PI;600,20,11,0,20,20,55,3;0.25;0x13
+# @P8 PID;PI No SB;600,20,11,0,20,20,55,3;0.25;0x03
+# @P8 PID;Pure P;800,0,0,0,20,0,60,4;0.25;0x21
+# @P8 PLI;Default;400,225,450,22,29,42,62,10;0.00;0x0F
+# @P8 PLI;Quiet;450,250,500,21,27,36,56,12;0.00;0x0F
+# @P8 TSM;Default;125,75,2,1,4,10,200,5;-0.25;0x1B
+# @P8 TSM;Wide Cruise;150,100,2,1,5,14,250,4;-0.25;0x1B
+# @P8 FLC;Default;250,300,120,40,45,12,75,20;0.00;0x1F
+# @P8 FLC;Firm;200,250,150,35,35,10,65,25;0.00;0x1F
