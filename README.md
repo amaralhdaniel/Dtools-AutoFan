@@ -1,8 +1,8 @@
-Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50e, designed to replace the PlayStation 3's native thermal control with a modular, 1 Hz closed-loop architecture featuring high-resolution telemetry, hardware detection, and unified thermal protection.
+Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50e,
+
+Designed to replace the PlayStation 3's native thermal control with 4 Modular Thermal Control Engines, 1 Hz closed-loop architecture featuring high-resolution telemetry, hardware detection, and unified thermal protection.
 
 The fork fully preserves the functional foundation of webMAN MOD (web server, FTP, ISO mounting, combos, and Cobra/PS3MAPI compatibility): out of the 15,537 files verified in the tree, 15,439 are identical to the original, 0 have been removed, 18 have been modified, and 79 new files have been added.
-
-4 Modular Thermal Control Engines
 
 Sensing, Hardware, and Dynamic Baseline
 Hardware identification at boot: combines IDPS with 100% read-only LV1 data (plat.id and RSX driver hvlog) to display the model, motherboard, actual lithography of the CELL/RSX, RSX revision (e.g., B03), and SYSCON architecture (MULLION / SHERWOOD), with support for manual overrides.
