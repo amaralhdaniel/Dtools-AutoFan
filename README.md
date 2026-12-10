@@ -1,4 +1,4 @@
-Read carefully and see how to install it in the Discussions section. If all of this is too new for you, leave your question in Discussions or ask someone for help.
+Read carefully and see how to install it in the [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) section. If all of this is too new for you, leave your question in [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) or ask someone for help.
 
 Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50e,
 
