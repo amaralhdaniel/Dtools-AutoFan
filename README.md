@@ -35,7 +35,7 @@ Unified emergency safety system active across AutoFan, Manual, and SYSCON modes:
 Maintains global clock settings while allowing per-game clock configuration (via AUTOFAN_CLOCKS.txt, indexed by TitleID, PS1, or PS2), with a watchdog to prevent silent clock reversion
 Unified configuration panel at /setup.ps3 (supporting partial saves without a full reload), an "Engine Setup" tab (P8), a status view at /cpursx.ps3 (displaying two lines of data and safety counters), an in-game overlay (triggered by SELECT+START), and the ability to suppress intrusive LED blinking and system popups
 
-
+<img width="1867" height="1649" alt="Dtools_AutoFan_Logs" src="https://github.com/user-attachments/assets/669b50a8-393d-4248-9c2a-c61cb6d38321" />
 <img width="1762" height="907" alt="01" src="https://github.com/user-attachments/assets/8436f0fc-fced-4fe9-abf2-bfea12c4e146" />
 <img width="1722" height="1055" alt="02" src="https://github.com/user-attachments/assets/9c341af4-fbc6-44bb-8f64-7a86ca422576" />
 <img width="3508" height="1459" alt="Gow_Asc_" src="https://github.com/user-attachments/assets/f4b1704f-6be5-4e6f-9de9-8f8523dd31bc" />
