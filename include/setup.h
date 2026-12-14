@@ -361,7 +361,7 @@ static void setup_parse_settings(char *param)
 	webman_config->wm_proxy = IS_UNMARKED("wp=1");
 	webman_config->msg_icon = IS_UNMARKED("mn=1");
 #ifdef PLAY_MUSIC
-	webman_config->music = get_valuen(param, "&ms=", 0, 2);
+	webman_config->music = get_valuen(param, "&ms=", 0, 3);
 #endif
 #ifdef PKG_HANDLER
 	webman_config->auto_install_pkg = IS_UNMARKED("ai=1");
@@ -1552,6 +1552,8 @@ static void setup_form(char *buffer, char *html)
 	add_option_item(0, STR_DISABLED, (webman_config->music == 0), buffer);
 	add_option_item(1, "Music",      (webman_config->music == 1), buffer);
 	add_option_item(2, "Video",      (webman_config->music == 2), buffer);
+	if(webman_config->refr)
+		add_option_item(3, "unload", (webman_config->music == 3), buffer);
 	concat(buffer, "</select><br>");
 #else
 	add_checkbox_line("apd", STR_AUTO_PLAY, (webman_config->autoplay), buffer);
@@ -2051,7 +2053,7 @@ static void afl_aplica_cfg_buf(const char *buf, bool *achou_v11_o, u8 *achou_clk
 
 static void afl_alvos_carrega(bool instalacao_limpa)
 {
-	afl_gravar_logs    = 1;
+	afl_gravar_logs    = 0;
 	afl_boost_max_c100 = AFL_BOOST_MAX_ROT_DEF_C100;
 	afl_piso_modo      = AFL_PISO_MODO_SB_C2;
 	afl_piso_c100      = AFL_PISO_DEF_C100;

@@ -1,84 +1,3 @@
-#ifndef _FTP_H_HEADERS_
-#define _FTP_H_HEADERS_
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdint.h>
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <netinet/tcp.h>
-#include <cell/cell_fs.h>
-
-/* Network Constants Fallback Definitions */
-#ifndef sys_net_IPPROTO_TCP
-  #ifdef IPPROTO_TCP
-    #define sys_net_IPPROTO_TCP IPPROTO_TCP
-  #else
-    #define sys_net_IPPROTO_TCP 6
-  #endif
-#endif
-
-#ifndef sys_net_TCP_NODELAY
-  #ifdef TCP_NODELAY
-    #define sys_net_TCP_NODELAY TCP_NODELAY
-  #else
-    #define sys_net_TCP_NODELAY 1
-  #endif
-#endif
-
-#ifndef sys_net_SOL_SOCKET
-  #ifdef SOL_SOCKET
-    #define sys_net_SOL_SOCKET SOL_SOCKET
-  #else
-    #define sys_net_SOL_SOCKET 0xffff
-  #endif
-#endif
-
-#ifndef sys_net_SO_SNDBUF
-  #ifdef SO_SNDBUF
-    #define sys_net_SO_SNDBUF SO_SNDBUF
-  #else
-    #define sys_net_SO_SNDBUF 0x1001
-  #endif
-#endif
-
-#ifndef sys_net_SO_RCVBUF
-  #ifdef SO_RCVBUF
-    #define sys_net_SO_RCVBUF SO_RCVBUF
-  #else
-    #define sys_net_SO_RCVBUF 0x1002
-  #endif
-#endif
-
-/* Socket Function Aliases */
-#ifndef sys_net_setsockopt
-  #define sys_net_setsockopt setsockopt
-#endif
-
-#ifndef sys_net_send
-  #define sys_net_send send
-#endif
-
-#ifndef sys_net_recv
-  #define sys_net_recv recv
-#endif
-
-#endif /* _FTP_H_HEADERS_ */
-
-#ifndef __FTP_H__
-#define __FTP_H__
-
-#include <sdk_version.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <netinet/tcp.h>
-#include <cell/cell_fs.h>
-#include <netex/net.h>
-#include <netex/errno.h>
-#include <string.h>
-
 #define FTP_OK_150			"150 OK\r\n"						// File status okay; about to open data connection.
 #define FTP_OK_200			"200 OK\r\n"						// The requested action has been successfully completed.
 #define FTP_OK_202			"202 OK\r\n"						// Command not implemented, superfluous at this site.
@@ -106,128 +25,6 @@
 #define FTP_ERROR_550		"550 File unavailable\r\n"			// Requested action not taken. File unavailable (e.g., file not found, no access).
 #define FTP_ERROR_RNFR_550	"550 RNFR Error\r\n"				// Requested action not taken. File unavailable.
 
-#define FTP_BUFFER_SIZE       (64 * 1024) // 64KB optimal VSH buffer footprint
-#define FTP_ALIGNMENT         128         // Cell SPU / DMA cache-line boundary
-
-typedef struct {
-	char buf_a[FTP_BUFFER_SIZE] __attribute__((aligned(FTP_ALIGNMENT)));
-	char buf_b[FTP_BUFFER_SIZE] __attribute__((aligned(FTP_ALIGNMENT)));
-} ftp_transfer_buffer_t;
-
-/*
- * Configures optimal TCP socket parameters for PS3 Gigabit networking
- */
-static void optimize_ftp_socket(int s) {
-	if (s < 0) return;
-
-	int optval = 1;
-	sys_net_setsockopt(s, sys_net_IPPROTO_TCP, sys_net_TCP_NODELAY, &optval, sizeof(optval));
-
-	int bufsize = FTP_BUFFER_SIZE;
-	sys_net_setsockopt(s, sys_net_SOL_SOCKET, sys_net_SO_SNDBUF, &bufsize, sizeof(bufsize));
-	sys_net_setsockopt(s, sys_net_SOL_SOCKET, sys_net_SO_RCVBUF, &bufsize, sizeof(bufsize));
-}
-
-/*
- * File Size Helpers for SIZE command and boundary verification
- */
-static int get_file_size_fd(int fd, uint64_t *file_size) {
-	if (fd < 0 || !file_size) return FAILED;
-
-	CellFsStat stat;
-	if (cellFsFstat(fd, &stat) == CELL_FS_SUCCEEDED) {
-		*file_size = stat.st_size;
-		return CELL_FS_SUCCEEDED;
-	}
-	return FAILED;
-}
-
-static inline int get_file_size_path(const char *path, uint64_t *file_size) {
-	if (!path || !file_size) return FAILED;
-
-	CellFsStat stat;
-	if (cellFsStat(path, &stat) == CELL_FS_SUCCEEDED) {
-		*file_size = stat.st_size;
-		return CELL_FS_SUCCEEDED;
-	}
-	return FAILED;
-}
-
-/*
- * RETR Command Handler (Download: PS3 HDD -> PC Client)
- * Uses cellFsReadWithOffset from cell_fs_file_api.h
- */
-static int handle_ftp_retr_aio(int data_s, int fd, ftp_transfer_buffer_t *trans_buf, uint64_t rest_offset) {
-	if (data_s < 0 || fd < 0 || !trans_buf) return FAILED;
-
-	uint64_t total_size = 0;
-	if (get_file_size_fd(fd, &total_size) != CELL_FS_SUCCEEDED) return FAILED;
-
-	// Validate REST offset boundary
-	if (rest_offset > total_size) return FAILED;
-
-	optimize_ftp_socket(data_s);
-
-	char *send_buf = trans_buf->buf_a;
-	uint64_t offset = rest_offset;
-	uint64_t bytes_remaining = total_size - rest_offset;
-
-	if (bytes_remaining == 0) return CELL_FS_OK; // Resume point at EOF
-
-	while (bytes_remaining > 0 && working) {
-		uint32_t chunk_size = (bytes_remaining < FTP_BUFFER_SIZE) ? (uint32_t)bytes_remaining : FTP_BUFFER_SIZE;
-		uint64_t bytes_read = 0;
-
-		if (cellFsReadWithOffset(fd, offset, send_buf, chunk_size, &bytes_read) != CELL_FS_SUCCEEDED || bytes_read == 0) {
-			return FAILED;
-		}
-
-		uint64_t sent_total = 0;
-		while (sent_total < bytes_read) {
-			int ret = sys_net_send(data_s, send_buf + sent_total, (size_t)(bytes_read - sent_total), 0);
-			if (ret <= 0) {
-				return FAILED;
-			}
-			sent_total += (uint64_t)ret;
-		}
-
-		offset += bytes_read;
-		bytes_remaining -= bytes_read;
-	}
-
-	return CELL_FS_OK;
-}
-
-/*
- * STOR Command Handler (Upload: PC Client -> PS3 HDD)
- * Uses cellFsWriteWithOffset from cell_fs_file_api.h
- */
-static int handle_ftp_stor_aio(int data_s, int fd, ftp_transfer_buffer_t *trans_buf, uint64_t rest_offset) {
-	if (data_s < 0 || fd < 0 || !trans_buf) return FAILED;
-
-	optimize_ftp_socket(data_s);
-
-	char *write_buf = trans_buf->buf_a;
-	uint64_t offset = rest_offset;
-
-	int recv_bytes = sys_net_recv(data_s, write_buf, FTP_BUFFER_SIZE, 0);
-
-	while (recv_bytes > 0 && working) {
-		uint64_t bytes_written = 0;
-
-		if (cellFsWriteWithOffset(fd, offset, write_buf, (uint64_t)recv_bytes, &bytes_written) != CELL_FS_SUCCEEDED ||
-		    bytes_written != (uint64_t)recv_bytes) {
-			return FAILED;
-		}
-
-		offset += bytes_written;
-
-		recv_bytes = sys_net_recv(data_s, write_buf, FTP_BUFFER_SIZE, 0);
-	}
-
-	return (recv_bytes < 0) ? FAILED : CELL_FS_OK;
-}
-
 static u8 ftp_active = 0;
 static u8 ftp_working = 0;
 static u8 ftp_session = 1;
@@ -245,9 +42,9 @@ static sys_semaphore_t g_sem_transfer_limit = SYS_SEMAPHORE_ID_INVALID;
 #define MAX_FTP_TRANSFERS 2 // Max 2 concurrent transfers
 #define MAX_TRANSFER_WAIT 15000000 // 15 seconds
 
-static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool scan)
+static void parsePath(char *absPath_s, const char *path, const char *cwd, bool scan)
 {
-	if(!absPath_s || !path || !cwd) return 0;
+	if(!absPath_s || !path || !cwd) return;
 
 	if(*path == '/')
 	{
@@ -255,7 +52,7 @@ static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool sca
 
 		normalize_path(absPath_s, true);
 
-		if(islike(path, "/dev_blind")) {mount_device("/dev_blind", NULL, NULL); filepath_check(absPath_s); return 1;}
+		if(islike(path, "/dev_blind")) {mount_device("/dev_blind", NULL, NULL); filepath_check(absPath_s); return;}
 		if(islike(path, "/dev_hdd1") )  mount_device("/dev_hdd1",  NULL, NULL);
 	}
 	else
@@ -275,13 +72,13 @@ static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool sca
 		if(not_exists(absPath_s))
 		{
 			strcpy(absPath_s, path); check_path_alias(absPath_s); filepath_check(absPath_s);
-			if(file_exists(absPath_s)) return 0;
+			if(file_exists(absPath_s)) return;
 
 			normalize_path((char*)cwd, false);
 			
-			if(absPath_s[0] != '/'){
+			if(absPath_s[0] != '/') {
 				// Path is relative, need to concat it after cwd
-				if(cwd[strlen(cwd) - 1] != '/'){
+				if(cwd[strlen(cwd) - 1] != '/') {
 					// cwd doesn't end with a slash
 					snprintf(absPath_s, STD_PATH_LEN, "%s/%s", cwd, path);
 				} else {
@@ -296,17 +93,17 @@ static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool sca
 
 	filepath_check(absPath_s);
 
-	return 0;
+	return;
 }
 
-static u8 findPath(char *absPath_s, const char *path, const char* cwd)
+static void findPath(char *absPath_s, const char *path, const char* cwd)
 {
-	return parsePath(absPath_s, path, cwd, true);
+	parsePath(absPath_s, path, cwd, true);
 }
 
-static u8 absPath(char *absPath_s, const char *path, const char* cwd)
+static void absPath(char *absPath_s, const char *path, const char* cwd)
 {
-	return parsePath(absPath_s, path, cwd, false);
+	parsePath(absPath_s, path, cwd, false);
 }
 
 static int ssplit(const char *str, char *left, u16 lmaxlen, char *right, u16 rmaxlen)
@@ -351,42 +148,55 @@ static long str_extract_long(char *ptr, int max_digits)
 {
 	if(ptr == NULL) return 0;
 
-	char tmp[max_digits + 1];
-	memcpy(tmp, ptr, max_digits);
-	tmp[max_digits] = 0; // null termination
+	char tmp[8]; snprintf(tmp, max_digits + 1, "%s", ptr);
 
 	char *end;
 	return strtol(tmp, &end, 10);
+}
+
+static void send_ftp_ok_150(int conn_s_ftp)
+{
+	send(conn_s_ftp, FTP_OK_150, 8, 0); // File status okay; about to open data connection.
+}
+
+static void send_ftp_ok_250(int conn_s_ftp)
+{
+	send(conn_s_ftp, FTP_OK_250, 8, 0); // Requested file action okay, completed.
+}
+
+static void send_ftp_error_501(int conn_s_ftp)
+{
+	send(conn_s_ftp, FTP_ERROR_501, 24, 0); // Syntax error in parameters or arguments.
 }
 
 static void send_reply(int conn_s_ftp, int err, const char *filename, char *buffer)
 {
 	if(err == CELL_FS_OK)
 	{
-		ssend(conn_s_ftp, FTP_OK_226);		// Closing data connection. Requested file action successful (for example, file transfer or file abort).
+		send(conn_s_ftp, FTP_OK_226, 8, 0);		// Closing data connection. Requested file action successful (for example, file transfer or file abort).
 	}
 	else if(err == FTP_FILE_UNAVAILABLE)
 	{
-		sprintf(buffer, "550 File Error \"%s\"\r\n", filename);
-		ssend(conn_s_ftp, buffer);	// Requested action not taken. File unavailable (e.g., file not found, no access).
+		u16 len = sprintf(buffer, "550 File Error \"%s\"\r\n", filename);
+		send(conn_s_ftp, buffer, len, 0);	// Requested action not taken. File unavailable (e.g., file not found, no access).
 	}
 	else if(err == FTP_DEVICE_IS_FULL)
 	{
-		ssend(conn_s_ftp, "451 ERR, Device is full\r\n");	// Closing data connection. Requested file action successful (for example, file transfer or file abort).
+		send(conn_s_ftp, "451 ERR, Device is full\r\n", 25, 0);	// Closing data connection. Requested file action successful (for example, file transfer or file abort).
 	}
 	else if(err == FTP_OUT_OF_MEMORY)
 	{
-		ssend(conn_s_ftp, "451 ERR, Out of memory\r\n");	// Requested action aborted. Local error in processing.
+		send(conn_s_ftp, "451 ERR, Out of memory\r\n", 24, 0);	// Requested action aborted. Local error in processing.
 	}
 	else
 	{
-		ssend(conn_s_ftp, FTP_ERROR_451);	// Requested action aborted. Local error in processing.
+		send(conn_s_ftp, FTP_ERROR_451, 20, 0);	// Requested action aborted. Local error in processing.
 	}
 }
 
 static sys_addr_t allocate_ftp_buffer(sys_addr_t sysmem)
 {
-	if(!sysmem) {sysmem = sys_mem_allocate(sizeof(ftp_transfer_buffer_t));}
+	if(!sysmem) {sysmem = sys_mem_allocate(BUFFER_SIZE_FTP);}
 	if(!sysmem) {BUFFER_SIZE_FTP = _64KB_; sysmem = sys_mem_allocate(BUFFER_SIZE_FTP);}
 
 	return sysmem;
@@ -466,7 +276,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 	ftp_active++;
 
-	while(connactive && working && ftp_session)
+	while(connactive && working && ftp_working && ftp_session)
 	{
 		_memset(buffer, FTP_RECV_SIZE);
 		rlen = (int)recv(conn_s_ftp, buffer, FTP_RECV_SIZE, 0);
@@ -481,7 +291,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 			int split = ssplit(buffer, cmd, 15, param, STD_PATH_LEN);
 
-			if(!working || _IS(cmd, "QUIT") || _IS(cmd, "BYE"))
+			if(!working || !ftp_working || _IS(cmd, "QUIT") || _IS(cmd, "BYE"))
 			{
 				if(working) ssend(conn_s_ftp, FTP_OK_221); // Service closing control connection.
 				connactive = 0;
@@ -514,7 +324,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 								#ifdef COPY_PS3
 								if(!copy_in_progress) {ftp_state = 1; strcpy(current_file, filename);}
 								#endif
-								ftp_transfer_buffer_t *trans_buf = (ftp_transfer_buffer_t*)sysmem;
+								char *buffer2 = (char*)sysmem;
 								#ifdef USE_NTFS
 
 								if(is_ntfs_path(filename))
@@ -528,15 +338,15 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 										rest = 0, err = FAILED;
 										ftp_ntfs_transfer_in_progress++;
 
-										ssend(conn_s_ftp, FTP_OK_150);
+										send_ftp_ok_150(conn_s_ftp);
 
 										int read_e = 0;
-										while(working)
+										while(working && ftp_working)
 										{
-											read_e = ps3ntfs_read(fd, (void *)trans_buf->buf_a, FTP_BUFFER_SIZE);
+											read_e = ps3ntfs_read(fd, (void *)buffer2, BUFFER_SIZE_FTP);
 											if(read_e > 0)
 											{
-												if(send(data_s, trans_buf->buf_a, (size_t)read_e, 0) < 0) break; // FAILED
+												if(send(data_s, buffer2, (size_t)read_e, 0) < 0) break; // FAILED
 											}
 											else if(read_e < 0)
 												break; // FAILED
@@ -551,14 +361,33 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 							#endif
 								if(cellFsOpen(filename, CELL_FS_O_RDONLY, &fd, NULL, 0) == CELL_FS_SUCCEEDED)
 								{
-									ssend(conn_s_ftp, FTP_OK_150); // File status okay; about to open data connection.
+									u64 read_e, pos;
+									if(rest) cellFsLseek(fd, rest, CELL_FS_SEEK_SET, &pos);
 
-									if(handle_ftp_retr_aio(data_s, fd, trans_buf, rest) == CELL_FS_OK)
-										err = CELL_FS_OK;
-									else
-										err = FAILED;
+									//int optval = BUFFER_SIZE_FTP;
+									//setsockopt(data_s, SOL_SOCKET, SO_SNDBUF, &optval, sizeof(optval));
 
-									rest = 0;
+									rest = 0, err = FAILED;
+
+									send_ftp_ok_150(conn_s_ftp); // File status okay; about to open data connection.
+
+									while(working && ftp_working)
+									{
+										if(cellFsRead(fd, (void *)buffer2, BUFFER_SIZE_FTP, &read_e) == CELL_FS_SUCCEEDED)
+										{
+											if(read_e)
+											{
+												#ifdef UNLOCK_SAVEDATA
+												if(webman_config->unlock_savedata && (read_e < _4KB_)) unlock_param_sfo(filename, (unsigned char*)buffer2, (u16)read_e);
+												#endif
+												if(send(data_s, buffer2, (size_t)read_e, 0) < 0) break; // FAILED
+											}
+											else
+												{err = CELL_FS_OK; break;}
+										}
+										else
+											break; // FAILED
+									}
 									cellFsClose(fd);
 								}
 								ftp_state = 0;
@@ -570,7 +399,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						}
 						else
 						{
-							ssend(conn_s_ftp, FTP_ERROR_501);			// Syntax error in parameters or arguments.
+							send_ftp_error_501(conn_s_ftp);			// Syntax error in parameters or arguments.
 						}
 
 						sys_semaphore_post(g_sem_transfer_limit, 1);
@@ -581,7 +410,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_425);				// Can't open data connection.
+						ssend(conn_s_ftp, FTP_ERROR_425);			// Can't open data connection.
 					}
 				}
 				else
@@ -595,7 +424,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 					{
 						if(split)
 						{
-							u8 is_dev_blind = absPath(filename, param, cwd);
+							absPath(filename, param, cwd); u8 is_dev_blind = islike(filename, "/dev_blind");
 
 							int err = FAILED, is_append = _IS(cmd, "APPE");
 
@@ -603,7 +432,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 							if(sysmem)
 							{
-								ftp_transfer_buffer_t *trans_buf = (ftp_transfer_buffer_t*)sysmem; int read_e = 0;
+								char *buffer2 = (char*)sysmem; int read_e = 0;
 
 								setsockopt(data_s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
 								#ifdef COPY_PS3
@@ -621,14 +450,14 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 										rest = 0;
 										ftp_ntfs_transfer_in_progress++;
 
-										ssend(conn_s_ftp, FTP_OK_150);
+										send_ftp_ok_150(conn_s_ftp);
 
-										while(working)
+										while(working && ftp_working)
 										{
-											read_e = (int)recv(data_s, trans_buf->buf_a, FTP_BUFFER_SIZE, MSG_WAITALL);
+											read_e = (int)recv(data_s, buffer2, BUFFER_SIZE_FTP, MSG_WAITALL);
 											if(read_e > 0)
 											{
-												if(ps3ntfs_write(fd, trans_buf->buf_a, read_e) != (int)read_e) break; // FAILED
+												if(ps3ntfs_write(fd, buffer2, read_e) != (int)read_e) break; // FAILED
 											}
 											else if(read_e < 0)
 												break; // FAILED
@@ -637,7 +466,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 										}
 
 										ps3ntfs_close(fd); ftp_ntfs_transfer_in_progress--;
-										if(!working || (err != CELL_FS_OK)) ps3ntfs_unlink(ntfs_path(filename));
+										if(!working || !ftp_working || (err != CELL_FS_OK)) ps3ntfs_unlink(ntfs_path(filename));
 									}
 								}
 								else
@@ -654,21 +483,40 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 									if(cellFsOpen(filename, CELL_FS_O_CREAT | CELL_FS_O_WRONLY | ((rest | is_append) ? CELL_FS_O_APPEND : CELL_FS_O_TRUNC), &fd, NULL, 0) == CELL_FS_SUCCEEDED)
 									{
-										ssend(conn_s_ftp, FTP_OK_150); // File status okay; about to open data connection.
+										u64 pos = 0;
 
-										if(handle_ftp_stor_aio(data_s, fd, trans_buf, rest) == CELL_FS_OK)
-											err = CELL_FS_OK;
-										else
-											err = FAILED;
+										if(rest) cellFsLseek(fd, rest, CELL_FS_SEEK_SET, &pos);
 
 										rest = 0;
+
+										send_ftp_ok_150(conn_s_ftp); // File status okay; about to open data connection.
+
+										//int optval = BUFFER_SIZE_FTP;
+										//setsockopt(data_s, SOL_SOCKET, SO_RCVBUF, &optval, sizeof(optval));
+
+										while(working && ftp_working)
+										{
+											read_e = (int)recv(data_s, buffer2, BUFFER_SIZE_FTP, MSG_WAITALL);
+											if(read_e > 0)
+											{
+												if(cellFsWrite(fd, buffer2, read_e, NULL)) break; // FAILED
+												#ifdef UNLOCK_SAVEDATA
+												if(webman_config->unlock_savedata && (read_e < 4096)) unlock_param_sfo(filename, (unsigned char*)buffer2, (u16)read_e);
+												#endif
+											}
+											else if(read_e < 0)
+												break; // FAILED
+											else
+												{err = CELL_FS_OK; break;}
+										}
+
 										cellFsClose(fd);
 
-										if(!working || (err != CELL_FS_OK))
+										if(!working || !ftp_working || (err != CELL_FS_OK))
 										{
 											for(u8 n = 0; n < (MAX_DRIVES + 1); n++)
 											{
-												if(islike(filename, drives[n]) && (get_free_space(drives[n]) < FTP_BUFFER_SIZE))
+												if(islike(filename, drives[n]) && (get_free_space(drives[n]) < BUFFER_SIZE_FTP))
 													{ err = FTP_DEVICE_IS_FULL; break; }
 											}
 
@@ -683,20 +531,17 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 							if(err == CELL_FS_OK)
 							{
-								ssend(conn_s_ftp, FTP_OK_226);		// Closing data connection. Requested file action successful (for example, file transfer or file abort).
 								cellFsChmod(filename, is_dev_blind ? 0644 : MODE);
 
 								if(*source == '/') {cellFsUnlink(source); cellFsRename(filename, source);} // replace original file
 								*source = NULL;
 							}
-							else
-							{
-								send_reply(conn_s_ftp, err, filename, buffer);
-							}
+
+							send_reply(conn_s_ftp, err, filename, buffer);
 						}
 						else
 						{
-							ssend(conn_s_ftp, FTP_ERROR_501);		// Syntax error in parameters or arguments.
+							send_ftp_error_501(conn_s_ftp);		// Syntax error in parameters or arguments.
 						}
 
 						sys_semaphore_post(g_sem_transfer_limit, 1);
@@ -711,20 +556,6 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 					}
 				}
 				else
-				if(_IS(cmd, "REST"))
-				{
-					if(split)
-					{
-						ssend(conn_s_ftp, FTP_OK_REST_350); // Requested file action pending further information
-						rest = (u64)val(param);
-						dataactive = 1;
-					}
-					else
-					{
-						ssend(conn_s_ftp, FTP_ERROR_REST_501); // Syntax error in parameters or arguments.
-					}
-				}
-				else
 				if(_IS(cmd, "SIZE"))
 				{
 					if(split)
@@ -736,20 +567,41 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 							if(ps3ntfs_stat(ntfs_path(filename), &bufn) >= 0) {is_ntfs = true; buf.st_size = bufn.st_size;}
 						}
 						#endif
-						if(is_ntfs || get_file_size_path(filename, (uint64_t*)&buf.st_size) == CELL_FS_SUCCEEDED)
+						if(is_ntfs || cellFsStat(filename, &buf) == CELL_FS_SUCCEEDED)
 						{
-							sprintf(buffer, "213 %llu\r\n", (unsigned long long)buf.st_size);
-							ssend(conn_s_ftp, buffer);
+							u16 len = sprintf(buffer, "213 %llu\r\n", (unsigned long long)buf.st_size);
+							send(conn_s_ftp, buffer, len, 0);
 							dataactive = 1;
 						}
 						else
 						{
+							//ssend(conn_s_ftp, FTP_ERROR_550); // Requested action not taken. File unavailable (e.g., file not found, no access).
 							send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, filename, buffer);
 						}
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501); // Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp); // Syntax error in parameters or arguments.
+					}
+				}
+				else
+				if(_IS(cmd, "TYPE"))
+				{
+					ssend(conn_s_ftp, FTP_OK_TYPE_200); // The requested action has been successfully completed.
+					dataactive = 1;
+				}
+				else
+				if(_IS(cmd, "REST"))
+				{
+					if(split)
+					{
+						ssend(conn_s_ftp, FTP_OK_REST_350); // Requested file action pending further information
+						rest = (u64)val(param);
+						dataactive = 1;
+					}
+					else
+					{
+						ssend(conn_s_ftp, FTP_ERROR_REST_501); // Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -767,16 +619,17 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						#endif
 						if(is_ntfs || cellFsUnlink(filename) == CELL_FS_SUCCEEDED)
 						{
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 						}
 						else
 						{
+							//ssend(conn_s_ftp, FTP_ERROR_550); // Requested action not taken. File unavailable (e.g., file not found, no access).
 							send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, filename, buffer);
 						}
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501); // Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp); // Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -799,7 +652,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 					else
 					{
 						*source = NULL;
-						ssend(conn_s_ftp, FTP_ERROR_501);			// Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp);			// Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -817,16 +670,17 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						#endif
 						if(is_ntfs || (cellFsRename(source, filename) == CELL_FS_SUCCEEDED))
 						{
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 						}
 						else
 						{
+							//ssend(conn_s_ftp, FTP_ERROR_550); // Requested action not taken. File unavailable (e.g., file not found, no access).
 							send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, filename, buffer);
 						}
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501); // Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp); // Syntax error in parameters or arguments.
 					}
 					*source = NULL;
 				}
@@ -851,12 +705,13 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						}
 						else
 						{
+							//ssend(conn_s_ftp, FTP_ERROR_550);	// Requested action not taken. File unavailable (e.g., file not found, no access).
 							send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, filename, buffer);
 						}
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501);		// Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp);		// Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -885,7 +740,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 							#ifdef USE_NTFS
 							if(is_ntfs_path(filename))
 							{
-								ssend(conn_s_ftp, FTP_ERROR_501); // NTFS attribute modifications are currently unavailable
+								send_ftp_error_501(conn_s_ftp); // NTFS attribute modifications are currently unavailable
 							}
 							else
 							#endif
@@ -910,19 +765,19 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 								}
 								else
 								{
-									ssend(conn_s_ftp, FTP_ERROR_501);
+									send_ftp_error_501(conn_s_ftp);
 								}
 							}
 						}
 						else
 						{
-							ssend(conn_s_ftp, FTP_ERROR_501);	// Syntax error in parameters or arguments.
+							send_ftp_error_501(conn_s_ftp);	// Syntax error in parameters or arguments.
 						}
 						
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501);	// Syntax errors in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp);	// Syntax errors in parameters or arguments.
 					}
 				}
 				else
@@ -961,12 +816,12 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						}
 						else
 						{
-							ssend(conn_s_ftp, FTP_ERROR_501);		// Syntax error in parameters or arguments.
+							send_ftp_error_501(conn_s_ftp);		// Syntax error in parameters or arguments.
 						}
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501);			// Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp);			// Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -1069,14 +924,14 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						#endif
 						if(is_ntfs || cellFsOpendir(d_path, &fd) == CELL_FS_SUCCEEDED)
 						{
-							if (!is_MLST) ssend(conn_s_ftp, FTP_OK_150); // File status okay; about to open data connection.
+							if (!is_MLST) send_ftp_ok_150(conn_s_ftp); // File status okay; about to open data connection.
 
 							CellFsDirectoryEntry entry; u32 read_f;
 							CellFsDirent entry_s; u64 read_e; // list root folder using the slower readdir
 							char *entry_name = (is_root) ? entry_s.d_name : entry.entry_name.d_name;
 							u16 slen;
 
-							while(working)
+							while(working && ftp_working)
 							{
 								#ifdef USE_NTFS
 								if(is_ntfs) {if(ps3ntfs_dirnext(pdir, entry_name, &bufn) != CELL_OK) break; entry.attribute.st_mode = bufn.st_mode, entry.attribute.st_size = bufn.st_size, entry.attribute.st_mtime = bufn.st_mtime;}
@@ -1187,6 +1042,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						}
 						else
 						{
+							//ssend(conn_s_ftp, FTP_ERROR_550);	// Requested action not taken. File unavailable (e.g., file not found, no access).
 							send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, d_path, buffer);
 						}
 					}
@@ -1213,12 +1069,13 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 					if(isDir(tempcwd))
 					{
 						strcpy(cwd, tempcwd);
-						ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+						send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 
 						dataactive = 1;
 					}
 					else
 					{
+						//ssend(conn_s_ftp, FTP_ERROR_550); // Requested action not taken. File unavailable (e.g., file not found, no access).
 						send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, tempcwd, buffer);
 					}
 				}
@@ -1242,14 +1099,14 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						}
 					}
 					normalize_path(cwd, false);
-					ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+					send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 				}
 				else
 				if(_IS(cmd, "PWD") || _IS(cmd, "XPWD"))
 				{
 					normalize_path(cwd, false);
-					sprintf(buffer, "257 \"%s\"\r\n", cwd);
-					ssend(conn_s_ftp, buffer);
+					u16 len = sprintf(buffer, "257 \"%s\"\r\n", cwd);
+					send(conn_s_ftp, buffer, len, 0);
 				}
 				else
 				if(_IS(cmd, "MKD") || _IS(cmd, "XMKD"))
@@ -1267,17 +1124,18 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 						if(is_ntfs || cellFsMkdir(filename, DMODE) == CELL_FS_SUCCEEDED)
 						{
-							sprintf(buffer, "257 \"%s\" OK\r\n", param);
-							ssend(conn_s_ftp, buffer);
+							u16 len = sprintf(buffer, "257 \"%s\" OK\r\n", param);
+							send(conn_s_ftp, buffer, len, 0);
 						}
 						else
 						{
+							//ssend(conn_s_ftp, FTP_ERROR_550); // Requested action not taken. File unavailable (e.g., file not found, no access).
 							send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, filename, buffer);
 						}
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501); // Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp); // Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -1293,16 +1151,17 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						if(cellFsRmdir(filename) == CELL_FS_SUCCEEDED)
 						#endif
 						{
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 						}
 						else
 						{
+							//ssend(conn_s_ftp, FTP_ERROR_550); // Requested action not taken. File unavailable (e.g., file not found, no access).
 							send_reply(conn_s_ftp, FTP_FILE_UNAVAILABLE, filename, buffer);
 						}
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501); // Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp); // Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -1320,12 +1179,6 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 				if(_IS(cmd, "SYST"))
 				{
 					ssend(conn_s_ftp, "215 UNIX Type: L8\r\n");
-				}
-				else
-				if(_IS(cmd, "TYPE"))
-				{
-					ssend(conn_s_ftp, FTP_OK_TYPE_200); // The requested action has been successfully completed.
-					dataactive = 1;
 				}
 				else
 				if(_IS(cmd, "ABOR"))
@@ -1408,7 +1261,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						else
 						if(_IS(cmd, "FLASH"))
 						{
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 
 							bool rw_flash = isDir("/dev_blind"); const char *status = to_upper(filename);
 
@@ -1441,7 +1294,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 							cellFsChmod(filename, mode);
 
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 						}
 #ifndef LITE_EDITION
 						#ifdef PKG_HANDLER
@@ -1451,7 +1304,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 							findPath(param, filename, cwd); char *msg = filename;
 
 							if(installPKG(param, msg) == CELL_OK)
-								ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+								send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 							else
 								ssend(conn_s_ftp, FTP_ERROR_451); // Requested action aborted. Local error in processing.
 
@@ -1462,7 +1315,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						else
 						if(_IS(cmd, "EXTGD"))
 						{
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 
 							char *status = to_upper(filename);
 
@@ -1475,14 +1328,14 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 						else
 						if(_IS(cmd, "UMOUNT"))
 						{
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 							do_umount(true);
 						}
 						#ifdef COBRA_ONLY
 						else
 						if(_IS(cmd, "MAPTO"))
 						{
-							ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+							send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 
 							const char *src_path = filename;
 
@@ -1507,7 +1360,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 							}
 							else
 							{
-								ssend(conn_s_ftp, FTP_OK_250);		// Requested file action okay, completed.
+								send_ftp_ok_250(conn_s_ftp);		// Requested file action okay, completed.
 								findPath(param, filename, cwd);
 
 								fix_in_progress = true, fix_aborted = false;
@@ -1538,7 +1391,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 							absPath(param, filename, cwd);
 							if((*source) && (!IS(source, param)) && file_exists(source))
 							{
-								ssend(conn_s_ftp, FTP_OK_250); // Requested file action okay, completed.
+								send_ftp_ok_250(conn_s_ftp); // Requested file action okay, completed.
 
 								sprintf(buffer, "%s %s\n%s %s", STR_COPYING, source, STR_CPYDEST, param);
 								show_msg(buffer);
@@ -1575,7 +1428,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 					}
 					else
 					{
-						ssend(conn_s_ftp, FTP_ERROR_501); // Syntax error in parameters or arguments.
+						send_ftp_error_501(conn_s_ftp); // Syntax error in parameters or arguments.
 					}
 				}
 				else
@@ -1647,6 +1500,8 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 			connactive = 0;
 			break;
 		}
+
+		//sys_ppu_thread_usleep(2000);
 	}
 
 	if(sysmem) sys_memory_free(sysmem);
@@ -1689,7 +1544,7 @@ relisten:
 
 	if(ftp_working) list_s = slisten(webman_config->ftp_port, FTP_BACKLOG);
 
-	if(list_s < 0)
+	if(list_s < 0 || !ftp_working)
 	{
 		sys_ppu_thread_sleep(1);
 		goto relisten;
@@ -1697,6 +1552,7 @@ relisten:
 
 	active_socket[0] = list_s;
 
+	//if(list_s >= 0)
 	{
 		while(ftp_working)
 		{
@@ -1735,7 +1591,6 @@ end:
 		g_sem_transfer_limit = SYS_SEMAPHORE_ID_INVALID;
 	}
 
+	//thread_id_ftpd = SYS_PPU_THREAD_NONE;
 	sys_ppu_thread_exit(0);
 }
-
-#endif // __FTP_H__

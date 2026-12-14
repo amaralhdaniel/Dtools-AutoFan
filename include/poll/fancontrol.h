@@ -205,7 +205,7 @@ static u8   afl_ps2_modo          = 0; /* 0 = Auto (SB), 1 = Manual (livre 16..1
 static u8   afl_boot_frio         = 0; /* 1 = boot frio confirmado (RSX < 52 C nos primeiros 60 s; distingue de warm reboot) */
 static volatile u8 afl_clk_manual_cena = 0; /* 1 = usuario ajustou clock via SELECT+L2+setas nesta cena (pausa watchdog ate trocar cena) */
 /* Checkbox "Gravar Logs" em /setup.ps3 (1 = padrao; 0 = desliga logs na origem) + override da Emergencia */
-static u8   afl_gravar_logs  = 1;
+static u8   afl_gravar_logs  = 0;
 static u8   afl_emerg_log    = 0; /* 1 = qualquer uma das 4 flags de emergencia forcou gravacao de logs */
 static u8   afl_emerg_fan100 = 0; /* 1 = pre-corte ativo em rampa gradual ate AFL_EMG_TETO_PWM (65.1% / 0xA6) */
 static u8   afl_base_emg_ativo = 0; /* 1 = protecao de emergencia ativa sobre Manual/SYSCON/0-engines */

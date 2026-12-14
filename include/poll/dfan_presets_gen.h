@@ -55,7 +55,7 @@ typedef struct {
 } dfan_embed_defaults_t;
 
 static const dfan_embed_defaults_t dfan_embed_defaults = {
-    3U, "FLC", 6875U, 6975U, 6975U, 200U, 2510U, 1U, 2550U, 1U, 0U, 2860U, 1U, 120U, 30U, 1U, 3500U, 0U, 0U, 400U, 500U, 450U, 700U, "PID", 8000U, 8300U, 0U, 1U, 1U
+    3U, "PID", 6875U, 6975U, 6975U, 200U, 2510U, 1U, 2550U, 1U, 0U, 2750U, 1U, 120U, 30U, 0U, 3500U, 0U, 0U, 400U, 500U, 450U, 700U, "PID", 8000U, 8300U, 0U, 1U, 1U
 };
 
 typedef struct {

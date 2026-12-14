@@ -1,0 +1,162 @@
+================================================================================
+ ps3-DTOOLS - RELATORIO DO PACOTE LIMPO DO FORK (DIFF)
+================================================================================
+Data/Hora         : 2026-12-13 20:23:19
+Original (base)   : E:\EMU\PS3\Auto_fan_ps3-DTOOLS\WEBMAN\webMAN MOD 1.47.50h
+Fork (build\wm)   : E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA\build\wm
+Pacote limpo      : E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA\pacote_limpo\PACOTE_20261213_2023
+Comparador        : C# binario rapido (64 KB)
+Tempo decorrido   : 3.42 s
+--------------------------------------------------------------------------------
+Arquivos verificados no fork : 15683
+Identicos ao original        : 15591
+NOVOS (so no fork)           : 73
+MODIFICADOS                  : 18
+REMOVIDOS (so no original)   : 0
+Ignorados (build/temp)       : 48
+Patch unificado gerado       : E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA\pacote_limpo\PACOTE_20261213_2023.patch (18 arquivo(s))
+
+--- [NOVOS] Arquivos adicionados pelo fork ---
+  + include\poll\dfan_build.h                            |       1683 B | 51aee097dbc906f7de04c3937dd1377fa290ebeeda3c0a0a521b4bd631f29dbd
+  + include\poll\dfan_clocks_gen.h                       |       1471 B | 78fb37adc1eec37f1385c2097f02cef55827c34985b92dac232acb93289b02f5
+  + include\poll\dfan_diag.h                             |      31949 B | 152a06e2701edca26b203adad6b36e5102c4cbaff0431c6c78f8dbaa74742222
+  + include\poll\dfan_ebase.h                            |       9313 B | ca238d90d01d02d773eeecc2aee619bf3c11b25b91f4f899976c6b8576b69706
+  + include\poll\dfan_emerg_gen.h                        |        405 B | c4ef18ba2a0491f313b90d4012b9c7ea6a7f1f884ae0c8f5963cbc6b553ba3cf
+  + include\poll\dfan_engines_gen.h                      |       1258 B | 9bfbf5062aeb38a2a6d9d9dc8e26b665dbaf2674d2d215e4ad5d06a61617a505
+  + include\poll\dfan_engines_meta.h                     |       1068 B | f11798d9ab4500be3cc90cfb73f77ba8dac2097fb4e119694c6318a4e118086f
+  + include\poll\dfan_kbase.h                            |      13816 B | 4d3f80664a4d7094491d1a115f8e3369da5cb4b8209e63d4f25f8cb9c26fda9a
+  + include\poll\dfan_kiss.h                             |      15168 B | b60ebc3a55bd62a35037d7ff7d7dd5eae2d9be3b1e5ed1d31611040d85fafbb2
+  + include\poll\dfan_presets_gen.h                      |       3234 B | 77440692dce4c9481f6d894f6f930d0989d024884d1d3be537b1df949fabcdbf
+  + include\poll\dfan_vshfps_gen.h                       |       1621 B | cf97e35e37efc6222b6a4a3bcc5058ed6c76ce1d23c931a5bbc89fc63d3f17ee
+  + include\poll\engines\AUTOFAN_CLOCKS.txt              |       1272 B | 2ec73ebd2dee516438a47d47f2a0c15236fd055bea822a9b4853b8c676a50d6f
+  + include\poll\engines\AUTOFAN_DIAG.txt                |       1977 B | 18a71739d5d692a5eed30c4bcfd193b5fcde34dc4953d78f7fcbfe079e8c4ac6
+  + include\poll\engines\AUTOFAN_PRESETS.txt             |       1596 B | b9bbba8a4890428c115ee47f5fc5b57fb6170c552e0677e7e23f6cb64e30c942
+  + include\poll\engines\dfan_p8_base.h                  |      11500 B | b7e49c0319a0d7bb206fcf91f559da22de5565d9958d497fea8f5d4f58a669f8
+  + include\poll\engines\flc.h                           |       9286 B | 29c81ea2a9cbefcd6e71bff9e538c2dfe2a22da329840436184a3451fc9e7530
+  + include\poll\engines\pid.h                           |      18330 B | 7650826752e531b83a03c219b40a95ceb29b7f1d4efd65d0bb68d41fc0253604
+  + include\poll\engines\pli.h                           |       8921 B | c1417a0bf72fba1207e0bc566f30721633e32286f47c1f325fcca8b44ec0b347
+  + include\poll\engines\README_ENGINE_API.txt           |       5300 B | 694074a17e477b84ff5720c64102c408c0723a44a1b1b9355c4ba4e817b8d797
+  + include\poll\engines\tsm.h                           |       8838 B | 3ae4d166df6caf25af4c3c6b1f0c7ce2eb97132aa532d89ca330e0dd34d0befc
+  + include\poll\engines\VshFpsCounter.yaml              |        995 B | 224f322f29946ff49653ed5e7dcd1a769a51f27b49ea343ee8a0c944f222affb
+  + include\poll\fanlite.h                               |     136018 B | b4916ebd334d07cc1ba2cd336b9b54d4fcd6e2977d1e4d6f2866b403c248d239
+  + include\poll\syscon_dut.h                            |      24105 B | db78eac647240e5691b3843dc51c8781c136792189c75425d36009cab7e972ad
+  + include\SHA256SUMS.txt                               |       2501 B | 24d5b7ee0a5004a411c6485b8e1519a47f63eb11ba20c9bf39e5de75d6ff2ef4
+  + REVISAO\documentacao\AUTOFAN_ENGINE_SETUP_PS3.md     |      10182 B | 4a139d2aafd3e4393aa7ee3e854f92b59e812fbee159ddbc9e063ea17159ac37
+  + REVISAO\dossie_camada0\camada0_20261208_180019Z.json |       2279 B | 7180e414f309189e07dea4aa207b890692ce28fa7723afd3cc9e6a3a1f6c7e68
+  + REVISAO\dossie_camada0\camada0_20261208_180406Z.json |       2279 B | 00204b3938b1bb856af234fd50e7586ceaf9fc9ae2c944bf15dcb90ea2b0b044
+  + REVISAO\dossie_camada0\camada0_20261208_184241Z.json |       2279 B | 510e3ede601b499aeeb3a739071a2a0c8cb65bc98cfa02a3534b7cff175e1052
+  + REVISAO\dossie_camada0\camada0_20261208_190029Z.json |       2279 B | ac1bc188df28ec16ac6534e0b528de30ab0041e61bba44dc136af400c77410f2
+  + REVISAO\dossie_camada0\camada0_20261208_210126Z.json |       3423 B | b44f59ae9e88aa2246d971b35e4ad1be9dbdb1ad256c042b863b2d4c2aca039c
+  + REVISAO\dossie_camada0\camada0_20261208_210153Z.json |       4019 B | d04c7d39b38665864c3fc72d66691e30f9b63819008cc2b21048b23875664288
+  + REVISAO\dossie_camada0\camada0_20261208_212155Z.json |       4971 B | 16d8df01d37e047e1117c1a8e7ef33ed45185c42a593a8ee5ec2cfa761e56024
+  + REVISAO\dossie_camada0\camada0_20261208_212236Z.json |       4976 B | de60c11bd67f4ae766639aede977617509c4c20f34382478381ac36baca62003
+  + REVISAO\dossie_camada0\camada0_20261209_003636Z.json |       6669 B | cf9a6faf26c66344c19056486054ff7b766c67a7c60145ae1c6cf558c1784271
+  + REVISAO\dossie_camada0\camada0_20261209_003709Z.json |       6669 B | a2c8065244c142059e7282169cf2bdcaf428cf6aa1998af450fdfc266cb37a8c
+  + REVISAO\dossie_camada0\camada0_20261209_003740Z.json |       6237 B | ad201d3a3aea2e89417d0ac934308f216dc036972983be89dd25543df67e5b1b
+  + REVISAO\dossie_camada0\camada0_20261209_014246Z.json |       6997 B | 54597a2424ac2038515d16abc39c58f3015b457b3449a1f1a8fb7a17c5b3ba67
+  + REVISAO\dossie_camada0\camada0_20261209_014314Z.json |       6864 B | a3179df9a45711e82d499ba391bea540ef5c3c64a5c8fed36799993af36f31b5
+  + REVISAO\dossie_camada0\camada0_20261209_015449Z.json |       6241 B | e283fea80e26dd3c5cd941dd18991ffea2305dd508a4bb6123466ea44cfb0f83
+  + REVISAO\dossie_camada0\camada0_20261209_015546Z.json |       6240 B | 9eb7e12dc3b3ecb316f867be28be452b4fb7de81454f88adac62d576b55fe7e6
+  + REVISAO\dossie_camada0\camada0_20261209_025344Z.json |       6469 B | bac1b5252c25b13ad9529810732fb8b71df49f47fa2d3a78ec5e44a854ee7db5
+  + REVISAO\dossie_camada0\camada0_20261209_025416Z.json |       6359 B | 1f611ef33342c8cdce3f054b2e5b6fa7f759a7c3caa08a7ad643a0e22039261b
+  + REVISAO\dossie_camada0\camada0_20261209_065023Z.json |       6357 B | da35e88bd321f3c275196ecb8b9bc5e80170ee06ec10d6542018f358b770745d
+  + REVISAO\dossie_camada0\camada0_20261209_065729Z.json |       4341 B | 8b6c9a80f0bf13d340df0fe8f59fbe94cfc422f7bdd9931f187199dcc7946e37
+  + REVISAO\dossie_camada0\camada0_20261209_075207Z.json |       6360 B | e31265b7e8380f53fc9896342e86a7bd26d658b2d9883095f28634f2180e8ae5
+  + REVISAO\dossie_camada0\camada0_20261209_075423Z.json |       6359 B | 4e8b17f4c32c857ab62bfeccca3e106879884f54d6b01eefa9ea3aaf3d3c520c
+  + REVISAO\dossie_camada0\camada0_20261209_080655Z.json |       6357 B | 96348de59eb54d8bfda52392578a91be094df734ff4aba8aebb2252685a61a8b
+  + REVISAO\dossie_camada0\camada0_20261209_080711Z.json |       6356 B | 6347bf2d96a2895674ea550c3d1c26ad753bf427f5649ba129221b5a4dc9a245
+  + REVISAO\dossie_camada0\camada0_20261209_081226Z.json |       6357 B | 31bb9ba2b0aff6c170f67c7621d7049680c6aa59403f7dbd845939158c057d3e
+  + REVISAO\dossie_camada0\camada0_20261209_081303Z.json |       6359 B | 6a95f94ee45d8b90875fae11289cd152da57249dd60d3dc711c2133631570db8
+  + REVISAO\dossie_camada0\camada0_20261209_083027Z.json |       4341 B | faaddd2e9d6e25a75ccaab6888ce2664858aa6c7e5a9390434f81fe29caf7746
+  + REVISAO\dossie_camada0\camada0_20261209_083058Z.json |       6359 B | c3b5b37565be98cfa37ce5f31991f77c8d0ee94913030c9a219395e3bef9008b
+  + REVISAO\dossie_camada0\camada0_20261209_083849Z.json |       6357 B | b4cfc5fbd5d6c4822a5356d012087bb63dc32c999f930366c4977f7b56aaeeac
+  + REVISAO\dossie_camada0\camada0_20261209_083921Z.json |       6359 B | b4a40b888e4259f71f587d364210a182136531689f54eac53c37aae9facade17
+  + REVISAO\dossie_camada0\camada0_20261209_164220Z.json |       6436 B | aa6ed9a39238cd3d4501118a4e9c3d79d754bc8a0b5a1f6d1acb3afbc6b8e3c2
+  + REVISAO\dossie_camada0\camada0_20261209_164307Z.json |       6550 B | f0b7da3abbd8ee9e8dd3e5ced6d43bebfad448d994e6a872dc4bd17cc27e2ee4
+  + REVISAO\dossie_camada0\camada0_20261209_173433Z.json |       6551 B | 22d74fe38c19eaf86d41ee136f94e53903a3fef906ffba0f5499295ca6452781
+  + REVISAO\dossie_camada0\camada0_20261209_173508Z.json |       6550 B | f8ccd654ff031ebf05680dc4e1b6a5027a40cfdf295164f1c77f628749784cba
+  + REVISAO\dossie_camada0\camada0_20261209_174255Z.json |       4420 B | 838ce07824ee4f0a10f1fdfe8498a26743e752c317bb0cd0707617ab6128e6b0
+  + REVISAO\dossie_camada0\camada0_20261209_174339Z.json |       6550 B | a485a2b407490939439d543ea2368c632102520995a7d4a7d3e9377563d100e2
+  + REVISAO\dossie_camada0\camada0_20261210_175854Z.json |       4420 B | 6c4baea954a51c15867bf12f6967e1ba49367799e8dac2cad585e4600551e78b
+  + REVISAO\dossie_camada0\camada0_20261210_175944Z.json |       6550 B | f0158cb72d077b1a3db7d828ee268e0ecc9e9e3e311c540923f942feccc2e207
+  + REVISAO\dossie_camada0\camada0_latest.json           |       6550 B | f0158cb72d077b1a3db7d828ee268e0ecc9e9e3e311c540923f942feccc2e207
+  + REVISAO\ferramentas\log_v3_expande.py                |       2439 B | 9f4e46158c9a46f540a17f8693d60da819492399fa1cbecf8aab0ab7ffc6d655
+  + REVISAO\ferramentas\pos_build_auditoria.py           |      13134 B | 909c847ecf8eeeeeb075dbb37e49ea57986a716034fd5793d009765cd553cc4b
+  + REVISAO\ferramentas\scan_engines.py                  |      52020 B | 7b31c1bb46cf80a09ca5d06942943e58f1212fa4540b0c8e2e2327ca0eabfc4a
+  + REVISAO\ferramentas\test_camada0_hw.py               |      50947 B | 345d44ab9131f4c12369be5318147fd3f0501cd164f4684335d335c94dff6e98
+  + REVISAO\ferramentas\test_camada4_19_tecnicas.py      |      76967 B | e78f6cff8660670714c278ff80958f716186c71923be4a27b5fb49b5fd8fb880
+  + REVISAO\ferramentas\test_camada4_engine_pbt.py       |      74789 B | c77758bc7095aa6c0e203f7d17327a00b0a83999f91785c82ff409d5a82f9460
+  + REVISAO\ferramentas\test_camada4_replay_engines.py   |      34293 B | cd0b27705b3a93cf2b7f5247961124fbb632b1ec62695182ac95cf045dc23d3c
+  + REVISAO\ferramentas\test_p8_alto_esforco.py          |      41969 B | cc31e223a5e99025c4156d325ece82858aee5a50aad0f4dd982e1e79a970f8e2
+  + REVISAO\ferramentas\test_p8_motores.py               |      22327 B | e36a17ec6405c9989eae5e451e42fb8f7cede411872764bbb01b4214e3088294
+  + REVISAO\ferramentas\_relatorios_p8\estagio3_r1_seed20261206.json |        369 B | 91b7fc79c02083d5063f67b888fc62fec600869abb244c8bb0ed3e8c66eb21e0
+
+--- [MODIFICADOS] Arquivos alterados em relacao ao webMAN MOD original ---
+  M include\cmd\setup.h                                  |     1411 ->     1691 B | 04a72ba706e68ab08350b89bd76f86cdb9cd6991aad32fdf8f288422a96dd35e
+  M include\cpursx.h                                     |    24631 ->    34043 B | 3940f5753f70e187afdd35d9c4b3ced01b2a31afe706b41218f6860f6aaf2afc
+  M include\feat\toggle_fps.h                            |      505 ->      507 B | e39c266269727dc843e06a9780e0047f71c3004b9a20048252dfc8ead3bd6692
+  M include\ftp.h                                        |    46812 ->    46811 B | 77766f55f9d85de197ba4899903b0c3ff2b244be5451dbe3735bf460b5973b67
+  M include\init\wm_config.h                             |    10220 ->    10777 B | 2a81b3d866da85ed3c8bd529ad8254c36754f4786f813c74bdfe3920c3c62bd6
+  M include\mount\mount.h                                |    54884 ->    54886 B | 0a0fb21ad46ef811cec62222e2436310baad3ce48b5be0508a0060a7ec8a6fc0
+  M include\notify\led.h                                 |      600 ->      684 B | afbaceb8b3514465fbdf377c1759d51d0201802a444c414decbd77e9b8781ca5
+  M include\poll\combos.h                                |    39436 ->    41597 B | aac380aba16876d527d0bfac4901aafce3a7687c47ae22cad666d7409d4ef352
+  M include\poll\fancontrol.h                            |     6011 ->    31221 B | 6f90e4fe295b4143daf81299f0b87d17c0ce8f2425a5a327833b7d18e9792b3c
+  M include\poll\fancontrol2.h                           |     5705 ->      235 B | cf4be4ce5a25747bb7a2ce12791af367e5541c9fd6711296b6b91fb367a1af22
+  M include\poll\poll.h                                  |     7329 ->     7459 B | f08e432a1dd7a0a32a3780d36cea10048f1329cd97d20bf1ca2dd690417bd45b
+  M include\ps3mapi\stealth.h                            |     9199 ->     9201 B | cbe7c188d886ff5c649df78f9aa6d91efbe857121db2f433e57bdcd77e5325c4
+  M include\scan\games_xml.h                             |    56859 ->    56861 B | 109b28c3bc51db8557d805f3e2c68d0b2e8b5ffb2d745ae4c002873e90f033af
+  M include\setup.h                                      |    59560 ->   122548 B | 68503c2207f1bc80d6dba1d83565b2ce7b604dc0ae1dfa8e75bd08c37f02ce8a
+  M include\www\www_client.h                             |    24743 ->    26008 B | 2c3fdf023a20ec4e3c01f875fc009d6ab78e51c8ac6732fcac82308f07ac6efd
+  M include\www\www_page.h                               |     5269 ->     5382 B | 6669f1b9fd66c0a1683950b7b2683acf34f5a2de6a4ff0a28de3ba73c58f3bb9
+  M include\www\www_start.h                              |     7107 ->     7109 B | b7888807333b562e066fa57a3f15be72bfc75ade6c645ab8dfb4e072031c5aeb
+  M main.c                                               |    21706 ->    22443 B | 34b3c79be3e763f736212dae367b2b6e1d2b0568c75f4b580710cf9cf05201d9
+
+--- [IGNORADOS DE BUILD / TEMP] ---
+  x [ARQ]   include\feat\rospatch.h.bak
+  x [ARQ]   webftp_server.prx
+  x [ARQ]   webftp_server.sprx
+  x [ARQ]   webftp_server.sym
+  x [ARQ]   _Projects_\libs\libfatfs-master\ps3_example\ps3_example.self
+  x [ARQ]   _Projects_\libs\libunrar-ps3-master\source\file.cpp.bak
+  x [ARQ]   _Projects_\pkglaunch\pkg\PS3_GAME\USRDIR\retroarch.bak
+  x [ARQ]   _Projects_\pkglaunch\pkg\USRDIR\unrar.self
+  x [ARQ]   _Projects_\pkglaunch\pypkg\fself.pyc
+  x [ARQ]   _Projects_\pkglaunch\pypkg\Struct.pyc
+  x [ARQ]   _Projects_\pkglaunch\pypkg\Struct2.pyc
+  x [ARQ]   _Projects_\ps3netsrv\bins\powerpc\init.d
+  x [ARQ]   _Projects_\tools\multiMAN\prepNTFS.self
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\libfs.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\netiso.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\ps3mon.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\psp_emulator.self
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\raw_iso.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\slaunch.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\video_rec.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\VshFpsCounter.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\VshFpsCounterM.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\wm_proxy.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\res\wm_vsh_menu.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\webftp_server_full.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\webftp_server_lite.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\webftp_server_noncobra.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\webftp_server_rebug_cobra_ps3mapi.sprx
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\xmb\PKGLAUNCH\PS3_GAME\USRDIR\retroarch.bak
+  x [ARQ]   _Projects_\updater\pkgfiles\USRDIR\xmb\PKGLAUNCH\USRDIR\unrar.self
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\game\PKGLAUNCH\PS3_GAME\USRDIR\retroarch.bak
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\game\PKGLAUNCH\USRDIR\unrar.self
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\plugins\webftp_server.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\plugins\webftp_server_lite.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\plugins\webftp_server_noncobra.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\libfs.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\netiso.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\ps3mon.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\psp_emulator.self
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\raw_iso.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\slaunch.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\video_rec.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\VshFpsCounter.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\VshFpsCounterM.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\wm_proxy.sprx
+  x [ARQ]   _Projects_\updater\update\dev_hdd0\tmp\wm_res\wm_vsh_menu.sprx
+  x [BUILD] flags.h (copia identica de flags\flags_full.h gerada na compilacao)
+  x [DIR]   objs
