@@ -1,6 +1,6 @@
 Read carefully and see how to install it in the [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) section. If all of this is too new for you, leave your question in [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) or ask someone for help.
 
-Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50e,
+Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50h,
 
 Designed to replace the PlayStation 3's native thermal control with 4 Modular Thermal Control Engines, 1 Hz closed-loop architecture featuring high-resolution telemetry, hardware detection, and unified thermal protection.
 
