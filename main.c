@@ -43,7 +43,7 @@ static vu8 wm_unload_combo = 0;
 static vu8 working = 1;
 static sys_mutex_t afl_io_mtx = 0;
 static vu8 afl_io_mtx_ok = 0;
-static void afl_mtx_init(void) { if(afl_io_mtx_ok) return; sys_mutex_attribute_t a; sys_mutex_attribute_initialize(a); a.attr_recursive = SYS_SYNC_RECURSIVE; if(sys_mutex_create(&afl_io_mtx, &a) == CELL_OK) afl_io_mtx_ok = 1; }
+static void afl_mtx_init(void) { if(afl_io_mtx_ok) return; sys_mutex_attribute_t a; sys_mutex_attribute_initialize(a); a.attr_protocol = SYS_SYNC_PRIORITY_INHERIT; a.attr_recursive = SYS_SYNC_RECURSIVE; if(sys_mutex_create(&afl_io_mtx, &a) == CELL_OK) afl_io_mtx_ok = 1; }
 static void afl_mtx_lock(void) { if(afl_io_mtx_ok) sys_mutex_lock(afl_io_mtx, 0); }
 static void afl_mtx_unlock(void) { if(afl_io_mtx_ok) sys_mutex_unlock(afl_io_mtx); }
 static void afl_mtx_destroy(void) { if(afl_io_mtx_ok) { afl_io_mtx_ok = 0; sys_mutex_destroy(afl_io_mtx); } }

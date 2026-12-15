@@ -223,8 +223,8 @@ static u32 afl_dt_ms(void)    // milissegundos exatos desde a passada anterior
 static void afl_agora(char *data, char *hora)   // "AAAA-MM-DD" e "HH:MM:SS" (hora local)
 {
 	CellRtcDateTime t; cellRtcGetCurrentClockLocalTime(&t);
-	sprintf(data, "%04i-%02i-%02i", t.year, t.month, t.day);
-	sprintf(hora, "%02i:%02i:%02i", t.hour, t.minute, t.second);
+	snprintf(data, 12, "%04i-%02i-%02i", t.year, t.month, t.day);
+	snprintf(hora, 10, "%02i:%02i:%02i", t.hour, t.minute, t.second);
 }
 
 static int afl_pct(int pwm) { return (pwm * 100 + 127) / 255; }
@@ -234,7 +234,7 @@ static void afl_dec(char *out, double v, int casas)   // double -> texto com "ca
 	if(v > 99999.0) v = 99999.0; else if(v < -99999.0) v = -99999.0;
 	u32 m = 1; for(int i = 0; i < casas; i++) m *= 10;   // casas <= 4: cabe com folga em u32
 	const u32 x = (u32)((v < 0 ? -v : v) * (double)m + 0.5);
-	int n = sprintf(out, "%s%u", (v < 0 && x) ? "-" : "", (unsigned)(x / m));
+	int n = snprintf(out, 10, "%s%u", (v < 0 && x) ? "-" : "", (unsigned)(x / m));
 	if(casas)
 	{
 		u32 f = x % m; out[n++] = '.';
@@ -245,7 +245,7 @@ static void afl_dec(char *out, double v, int casas)   // double -> texto com "ca
 
 static void afl_raw_txt(char *out, u32 raw)   // registrador -> graus com as 8 casas exatas (fracao em 1/256 = 0,00390625)
 {
-	sprintf(out, "%i.%08i", (int)(raw >> 24), (int)(((raw >> 16) & 0xFF) * 390625));
+	snprintf(out, 24, "%i.%08i", (int)(raw >> 24), (int)(((raw >> 16) & 0xFF) * 390625));
 }
 
 static void afl_limpa(char *dst, int n, const char *src)   // tira ';', aspas e controle (campo do LOG / do arquivo)
@@ -1148,7 +1148,7 @@ static void afl_v3_grava_pend(void)
 	{
 		const char *v = afl_v3_pend[i];
 		char dt_s[24];
-		if(i == 24) { if(afl_v3_rep > 1) sprintf(dt_s, "%u=%u", (unsigned)afl_v3_dt, (unsigned)afl_v3_rep); else sprintf(dt_s, "%u", (unsigned)afl_v3_dt); v = dt_s; }
+		if(i == 24) { if(afl_v3_rep > 1) snprintf(dt_s, sizeof(dt_s), "%u=%u", (unsigned)afl_v3_dt, (unsigned)afl_v3_rep); else snprintf(dt_s, sizeof(dt_s), "%u", (unsigned)afl_v3_dt); v = dt_s; }
 		const u8 sempre = (i == 1) || (i == 24);
 		const u8 so_chave = (i == 2) || (i == 23);
 		const u8 escreve = chave || sempre || (!so_chave && strcmp(afl_v3_pend[i], afl_v3_ult[i]));
@@ -1640,9 +1640,9 @@ static void afl_clk_jogo(void)
 static void afl_sel_clock(char *buffer, const char *rotulo, const char *nome, int atual, int passo, int base)
 {
 	char op[128];
-	sprintf(op, "%s <select name=\"%s\" autocomplete=\"off\"><option value=\"0000\">Default</option>", rotulo, nome); concat(buffer, op);
-	for(int m = base; m <= 1200; m += passo) { sprintf(op, "<option value=\"%04i\"%s>%i Mhz</option>", m, (m == atual) ? ITEM_SELECTED : "", m); concat(buffer, op); }
-	for(int m = base - passo; m >= 300; m -= passo) { sprintf(op, "<option value=\"%04i\"%s>%i Mhz</option>", m, (m == atual) ? ITEM_SELECTED : "", m); concat(buffer, op); }
+	snprintf(op, sizeof(op), "%s <select name=\"%s\" autocomplete=\"off\"><option value=\"0000\">Default</option>", rotulo, nome); concat(buffer, op);
+	for(int m = base; m <= 1200; m += passo) { snprintf(op, sizeof(op), "<option value=\"%04i\"%s>%i Mhz</option>", m, (m == atual) ? ITEM_SELECTED : "", m); concat(buffer, op); }
+	for(int m = base - passo; m >= 300; m -= passo) { snprintf(op, sizeof(op), "<option value=\"%04i\"%s>%i Mhz</option>", m, (m == atual) ? ITEM_SELECTED : "", m); concat(buffer, op); }
 	concat(buffer, "</select>");
 }
 
@@ -2094,23 +2094,23 @@ static void afl_linha(double t1, double t2, double a1, double a2, char modo, u32
 		sys_sm_get_fan_policy(0, &st, &md, &sp, &un);
 		if(sp >= MIN_FANSPEED_8BIT && (!old_fan || !webman_config->fanc))
 			pwm_log = sp;
-		sprintf(lido, "%i", sp);
-		sprintf(freg, "%02X:%02X:%02X:%02X", (unsigned)st, (unsigned)md, (unsigned)sp, (unsigned)un);
+		snprintf(lido, sizeof(lido), "%i", sp);
+		snprintf(freg, sizeof(freg), "%02X:%02X:%02X:%02X", (unsigned)st, (unsigned)md, (unsigned)sp, (unsigned)un);
 	}
 
 	/* Temperaturas exatas (8 casas) e registradores brutos 32 bits (syscall 383) */
-	if(afl_raw1) { afl_raw_txt(c1, afl_raw1); sprintf(rc_hex, "%08X", (unsigned)afl_raw1); } else strcopy(c1, "-");
-	if(afl_raw2) { afl_raw_txt(c2, afl_raw2); sprintf(rr_hex, "%08X", (unsigned)afl_raw2); } else strcopy(c2, "-");
+	if(afl_raw1) { afl_raw_txt(c1, afl_raw1); snprintf(rc_hex, sizeof(rc_hex), "%08X", (unsigned)afl_raw1); } else strcopy(c1, "-");
+	if(afl_raw2) { afl_raw_txt(c2, afl_raw2); snprintf(rr_hex, sizeof(rr_hex), "%08X", (unsigned)afl_raw2); } else strcopy(c2, "-");
 
 	/* PWM de alta precisao */
-	if(afl_pwm_req >= 0) sprintf(preq, "%i", afl_pwm_req);
+	if(afl_pwm_req >= 0) snprintf(preq, sizeof(preq), "%i", afl_pwm_req);
 	afl_dec(ppct, (double)pwm_log * 100.0 / 255.0, 2);
 
 	/* Colunas compativeis v1 */
-	sprintf(p4, "%i,%i,%i,%i", afl_pwm4[0], afl_pwm4[1], afl_pwm4[2], afl_pwm4[3]);
+	snprintf(p4, sizeof(p4), "%i,%i,%i,%i", afl_pwm4[0], afl_pwm4[1], afl_pwm4[2], afl_pwm4[3]);
 	memcpy(m4, afl_mot4, 4); m4[4] = 0;
-	if(afl_pdin >= 0) { sprintf(pd, "%i", (int)(afl_pdin * 10.0 + 0.5)); cl[0] = (afl_pdin < 35.7) ? 'L' : (afl_pdin > 38.1) ? 'P' : 'M'; }
-	if(afl_peq >= 0) sprintf(pe, "%i", (int)(afl_peq * 10.0 + 0.5));
+	if(afl_pdin >= 0) { snprintf(pd, sizeof(pd), "%i", (int)(afl_pdin * 10.0 + 0.5)); cl[0] = (afl_pdin < 35.7) ? 'L' : (afl_pdin > 38.1) ? 'P' : 'M'; }
+	if(afl_peq >= 0) snprintf(pe, sizeof(pe), "%i", (int)(afl_peq * 10.0 + 0.5));
 	if(fan_ps2_mode || ps2_classic_mounted) strcopy(app, "PS2");
 	else if(!IS_INGAME) strcopy(app, "XMB");
 	else if(*afl_clk_key) strcopy(app, afl_clk_key);
@@ -2132,24 +2132,24 @@ static void afl_linha(double t1, double t2, double a1, double a2, char modo, u32
 		afl_dec(vsr_s,  afl_kiss.tr_f, 2);
 		afl_dec(emac_s, afl_kiss.tel_vc_cpm, 2);
 		afl_dec(emar_s, afl_kiss.tel_vr_cpm, 2);
-		sprintf(mest, "k%is%i", afl_kiss.idx_cur, afl_kiss.sb_boot_ok);
-		sprintf(mdir, "%i", afl_kiss.dir);
+		snprintf(mest, sizeof(mest), "k%is%i", afl_kiss.idx_cur, afl_kiss.sb_boot_ok);
+		snprintf(mdir, sizeof(mdir), "%i", afl_kiss.dir);
 		afl_dec(cd_s, afl_kiss.tel_c_dn, 2); afl_dec(cu_s, afl_kiss.tel_c_up, 2);
 		snprintf(mconf, sizeof(mconf), "%s/%s/%i", cd_s, cu_s, afl_kiss.n_steps);
-		sprintf(mpis, "%i/%i/%i", afl_kiss.fanmin, afl_kiss.xmb_eq_pwm, afl_kiss.idx_cur);
-		sprintf(mcnt, "0/%i/%i", afl_kiss.cnt_up, afl_kiss.cnt_dn);
-		sprintf(mflg, "U%iD%iV%iF%iB%iW%iP%iS%i%i",
+		snprintf(mpis, sizeof(mpis), "%i/%i/%i", afl_kiss.fanmin, afl_kiss.xmb_eq_pwm, afl_kiss.idx_cur);
+		snprintf(mcnt, sizeof(mcnt), "0/%i/%i", afl_kiss.cnt_up, afl_kiss.cnt_dn);
+		snprintf(mflg, sizeof(mflg), "U%iD%iV%iF%iB%iW%iP%iS%i%i",
 			(fl & 1) ? 1 : 0, (fl & 2) ? 1 : 0, (fl & 4) ? 1 : 0, (fl & 8) ? 1 : 0, (fl & 16) ? 1 : 0, (fl & 32) ? 1 : 0, (fl & 64) ? 1 : 0,
 			(int)afl_ok1, (int)afl_ok2);
 	}
 	else
 	{
-		sprintf(mflg, "S%i%i", (int)afl_ok1, (int)afl_ok2);
+		snprintf(mflg, sizeof(mflg), "S%i%i", (int)afl_ok1, (int)afl_ok2);
 	}
 
 	if(afl_sb_ok > 0 && afl_sb_raw) afl_raw_txt(sb_s, afl_sb_raw);
 	if(modo == 'A' && afl_fan_delta_c10 != AFL_DELTA_NA) afl_fmt_s10(fdel_s, afl_fan_delta_c10);
-	if(afl_soak_pct >= 0) sprintf(soak_s, "%i", (int)afl_soak_pct);
+	if(afl_soak_pct >= 0) snprintf(soak_s, sizeof(soak_s), "%i", (int)afl_soak_pct);
 	afl_dec(a1_s, a1, 2); afl_dec(a2_s, a2, 2); afl_fmt_c100(tl_s, afl_tol_c100);
 	snprintf(ln, sizeof(ln),
 		"%s;%s;%02i:%02i:%02i;%s;%c;%i;%i;%i;%i;%i;%s;%s;%s;%s;%s;%s;%s;%s;%c;%s;%s;%s;%s;"
