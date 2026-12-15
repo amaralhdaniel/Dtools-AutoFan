@@ -577,49 +577,140 @@ static void afl_diag_parse(afl_diag_st_t *d, const char *buf) {
 
 
 /* ============================================================================
- * Observador Passivo SOAK BASE (Fase 3 - guiado pela Southbridge, somente leitura)
+ * Observador Passivo SOAK BASE (Fase 3 - Nova Linear Adaptativa pela Southbridge)
+ * Span auto-adaptavel [15..24 C] + convergencia por plato (EMA rapida vs. lenta)
+ * + trava anti-regressao contra resfriamento momentaneo da SB por vento de jogo.
  * ============================================================================ */
 typedef struct {
     int    valido;     /* 1 = ao menos 1 leitura valida de SB nesta sessao */
     int    soak_pct;   /* -1 = indisponivel, 0..100 = percentual de soak do chassi */
-    double sb0;        /* referencia fria de boot (ou 26.5 C se boot morno >= 38 C) */
-    double sb_base;    /* EMA suave da SB (alpha=0.35 por leitura ~12 s) */
+    double sb0;        /* referencia fria de boot (ou 30.0 C em boot morno >= 38 C) */
+    double sb_base;    /* EMA rapida da SB (alpha=0.35 por leitura ~12 s) */
+    double sb_slow;    /* EMA lenta da SB (alpha=0.08) para deteccao de plato */
+    double sb_peak;    /* pico de sb_base na sessao (guarda anti-regressao) */
+    double sb_span;    /* span adaptativo [15.0 .. 24.0] C (22.5 C em boot morno) */
+    double u_hold;     /* memoria monotona suave com alivio somente em queda real */
     double u_soak;     /* 0.0 .. 1.0 */
     double excess_c;   /* excesso acima do teto normal min(sb0 + 28.0, 55.0) */
+    int    warm_boot;  /* 1 = sessao iniciou com SB >= 38.0 C */
+    int    calm_cnt;   /* leituras consecutivas em plato (|sb_base - sb_slow| <= 0.15 C) */
+    int    cool_cnt;   /* leituras consecutivas >= 4.0 C abaixo de sb_peak */
 } afl_soak_st_t;
 
 static void afl_soak_init(afl_soak_st_t *s) {
     if (!s) return;
-    s->valido   = 0;
-    s->soak_pct = -1;
-    s->sb0      = 0.0;
-    s->sb_base  = 0.0;
-    s->u_soak   = 0.0;
-    s->excess_c = 0.0;
+    s->valido    = 0;
+    s->soak_pct  = -1;
+    s->sb0       = 0.0;
+    s->sb_base   = 0.0;
+    s->sb_slow   = 0.0;
+    s->sb_peak   = 0.0;
+    s->sb_span   = 22.5;
+    s->u_hold    = 0.0;
+    s->u_soak    = 0.0;
+    s->excess_c  = 0.0;
+    s->warm_boot = 0;
+    s->calm_cnt  = 0;
+    s->cool_cnt  = 0;
 }
 
 static void afl_soak_invalida(afl_soak_st_t *s) {
     if (!s) return;
-    s->valido   = 0;
-    s->soak_pct = -1;
-    s->u_soak   = 0.0;
-    s->excess_c = 0.0;
+    s->valido    = 0;
+    s->soak_pct  = -1;
+    s->u_hold    = 0.0;
+    s->u_soak    = 0.0;
+    s->excess_c  = 0.0;
+    s->calm_cnt  = 0;
+    s->cool_cnt  = 0;
 }
 
 static void afl_soak_atualiza(afl_soak_st_t *s, double sb_c) {
-    double u, lim_hi;
+    double span, rise, u_raw, diff_fs, u, lim_hi;
     if (!s) return;
-    if (sb_c < 10.0 || sb_c > 95.0) return;
+    if (!(sb_c == sb_c) || sb_c < 10.0 || sb_c > 95.0) return;
     if (!s->valido) {
-        s->valido  = 1;
-        /* Boot frio (< 38 C): ancora no ambiente real; boot morno (>= 38 C): ancora em 26.5 C */
-        s->sb0     = (sb_c < 38.0) ? sb_c : 26.5;
-        s->sb_base = sb_c;
-    } else {
-        if (sb_c < s->sb0 && sb_c >= 15.0) s->sb0 = sb_c;
-        s->sb_base = s->sb_base + 0.35 * (sb_c - s->sb_base);
+        s->valido = 1;
+        if (sb_c < 38.0) {
+            s->warm_boot = 0;
+            s->sb0       = sb_c;
+            span         = 52.5 - sb_c;
+            if (span < 15.0) span = 15.0;
+            if (span > 24.0) span = 24.0;
+            s->sb_span   = span;
+        } else {
+            s->warm_boot = 1;
+            s->sb0       = 30.0;
+            s->sb_span   = 22.5;
+        }
+        s->sb_base  = sb_c;
+        s->sb_slow  = sb_c;
+        s->sb_peak  = sb_c;
+        s->calm_cnt = 0;
+        s->cool_cnt = 0;
+        u = (s->sb_base - s->sb0) / s->sb_span;
+        if (u < 0.0) u = 0.0;
+        if (u > 1.0) u = 1.0;
+        s->u_hold   = u;
+        s->u_soak   = u;
+        s->soak_pct = (int)(u * 100.0 + 0.5);
+        lim_hi = s->sb0 + 28.0;
+        if (lim_hi > 55.0) lim_hi = 55.0;
+        s->excess_c = (sb_c > lim_hi) ? (sb_c - lim_hi) : 0.0;
+        return;
     }
-    u = (s->sb_base - s->sb0) / 27.0;
+
+    if (!s->warm_boot && sb_c < s->sb0 && sb_c >= 15.0) {
+        s->sb0 = sb_c;
+        span   = 52.5 - s->sb0;
+        if (span < 15.0) span = 15.0;
+        if (span > 24.0) span = 24.0;
+        s->sb_span = span;
+    }
+
+    s->sb_base = s->sb_base + 0.35 * (sb_c - s->sb_base);
+    s->sb_slow = s->sb_slow + 0.08 * (sb_c - s->sb_slow);
+    if (s->sb_base > s->sb_peak) {
+        s->sb_peak  = s->sb_base;
+        s->cool_cnt = 0;
+    }
+
+    span = (s->sb_span >= 15.0) ? s->sb_span : 15.0;
+    rise = s->sb_base - s->sb0;
+    u_raw = rise / span;
+    if (u_raw < 0.0) u_raw = 0.0;
+    if (u_raw > 1.0) u_raw = 1.0;
+
+    if (u_raw > s->u_hold) {
+        s->u_hold   = u_raw;
+        s->cool_cnt = 0;
+    }
+
+    diff_fs = s->sb_base - s->sb_slow;
+    if (diff_fs < 0.0) diff_fs = -diff_fs;
+    if (diff_fs <= 0.15 && (rise >= 10.0 || (s->warm_boot && s->sb_base >= 44.0))) {
+        if (s->calm_cnt < 100) s->calm_cnt++;
+    } else {
+        s->calm_cnt = 0;
+    }
+
+    if (s->calm_cnt >= 10 && s->u_hold < 1.0) {
+        s->u_hold += 0.06;
+        if (s->u_hold > 1.0) s->u_hold = 1.0;
+        s->cool_cnt = 0;
+    } else if ((s->sb_peak - s->sb_base) >= 4.0 && u_raw < s->u_hold) {
+        s->cool_cnt++;
+        if (s->cool_cnt >= 15) {
+            s->cool_cnt = 0;
+            s->u_hold  -= 0.05;
+            if (s->u_hold < u_raw) s->u_hold = u_raw;
+            s->sb_peak  = s->sb_base + 3.5;
+        }
+    } else {
+        s->cool_cnt = 0;
+    }
+
+    u = (u_raw > s->u_hold) ? u_raw : s->u_hold;
     if (u < 0.0) u = 0.0;
     if (u > 1.0) u = 1.0;
     s->u_soak   = u;
@@ -706,9 +797,8 @@ static int afl_piso_passo(afl_piso_st_t *p, int modo, int piso_ref_pwm,
     p->ig_ant = em_jogo;
 
     if (tgt > out) {
-        int step_up = tgt - out;
-        if (step_up > 2) step_up = 2;
-        out += step_up;
+        /* Subida suave estrita +1 PWM por passada para zero salto na deriva do piso */
+        out += 1;
         p->hold_ms = 0U;
     } else if (tgt < out) {
         if (modo == AFL_PISO_M_SB_C3) {

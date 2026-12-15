@@ -4,7 +4,7 @@
 #ifndef DFAN_ENGINES_META_H
 #define DFAN_ENGINES_META_H
 
-#define AFL_BUILD_SHA          "4D982FCCA614"
+#define AFL_BUILD_SHA          "93625485767F"
 #define DFAN_ENG_COUNT         4
 #define DFAN_ENG_DEFAULT_IDX   3
 #define DFAN_EMERG_COUNT       0
