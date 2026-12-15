@@ -17,8 +17,6 @@
 - test_p8_alto_esforco.py --estagio 3 --no-asan: PASS
 
 
-
-
 PS E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA> E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA\_0-CAMADA_ZERO.bat
 [PASS] C0.1: Estrutura .bss enxuta (slots=8, ring=16x80B, v3_campo=24B, diag~2560B)
 [PASS] C0.2: Maior frame de pilha medido=0B (limite=4096B)
@@ -31,14 +29,14 @@ PS E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA> E:\EMU\PS3\Auto_fan_ps3-D
 [PASS] C0.12: Arquitetura Cell/PPC64 limpa (0 casts desalinhados FP/u64, 0 flags PRX proibidas)
 [SKIP] C0.13: cppcheck nao instalado no PATH (opcional; regras prontas em cppcheck_vsh.xml)
 [PASS] C0.8: C08_SYS_HARNESS_OK|S01..S03=PASS|chaos=2000|mtx_locks=337|depth=0|underflow=0|san=UBSan
-[PASS] C0.9: Mutacao de sistema: 6/6 mortos (100.0%) em 3.28s
+[PASS] C0.9: Mutacao de sistema: 6/6 mortos (100.0%) em 3.42s
 [PASS] C0.7: SPRX=962720B PT_LOAD=839.9KB | imports=15 VSH OK | mtx bl=10/10 | sb_0x14=1(guardado) | sha=d805b2d468f5...
+[PASS] C0.14: size: .text=656.5KB .rodata=123.7KB .data=25.3KB .bss=34.3KB (total=839.8KB/1024KB) | .eh_frame=0B | UND forte=11 weak=0
 
-Resumo Camada Zero (all): 13/13 sem FAIL
+Resumo Camada Zero (all): 14/14 sem FAIL
 Pressione qualquer tecla para continuar. . .
 
-Resumo Camada Zero (all): 9/9 sem FAIL
-Pressione qualquer tecla para continuar. . .
+
 PS E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA> E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA\_1-Make_DTOOLS-ENGINES.bat
 [1/3] escaneando e validando engines e emergencias em "E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA\build\wm\include\poll\engines"...
 === scan_engines.py (Dtools AutoFan r18) ===
