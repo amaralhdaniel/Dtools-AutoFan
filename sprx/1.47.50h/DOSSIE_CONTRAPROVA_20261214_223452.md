@@ -26,9 +26,16 @@ PS E:\EMU\PS3\Auto_fan_ps3-DTOOLS\DTOOLS\LITE\COMPILA> E:\EMU\PS3\Auto_fan_ps3-D
 [PASS] C0.4: Scratch unico afl_io_scratch[4096] consolidado (alvo estatico <= 68 KB)
 [PASS] C0.5: Mutex balanceado por funcao e zero erros de snprintf em fanlite.h/setup.h
 [PASS] C0.6: Zero afl_ram_permite, toggle_fps/combos nativos (sleep 3s), zero VshFpsCounter.yaml, SB 0x14 blindada (~12s/pos-15s/3-err), LV1 blindado
+[PASS] C0.10: Zero Bug #47766, zero heap/RSX/SPU no nucleo, BPIP OK (regras=regras_camada0.json)
+[PASS] C0.11: CFG/Dados limpos no nucleo DTOOLS (0 loops sem yield, 0 strcpy/sprintf/gets)
+[PASS] C0.12: Arquitetura Cell/PPC64 limpa (0 casts desalinhados FP/u64, 0 flags PRX proibidas)
+[SKIP] C0.13: cppcheck nao instalado no PATH (opcional; regras prontas em cppcheck_vsh.xml)
 [PASS] C0.8: C08_SYS_HARNESS_OK|S01..S03=PASS|chaos=2000|mtx_locks=337|depth=0|underflow=0|san=UBSan
-[PASS] C0.9: Mutacao de sistema: 6/6 mortos (100.0%) em 3.34s
-[PASS] C0.7: SPRX=962592B PT_LOAD=839.8KB | imports=15 VSH OK | mtx bl=10/10 | sb_0x14=1(guardado) | sha=6416a50069a1...
+[PASS] C0.9: Mutacao de sistema: 6/6 mortos (100.0%) em 3.28s
+[PASS] C0.7: SPRX=962720B PT_LOAD=839.9KB | imports=15 VSH OK | mtx bl=10/10 | sb_0x14=1(guardado) | sha=d805b2d468f5...
+
+Resumo Camada Zero (all): 13/13 sem FAIL
+Pressione qualquer tecla para continuar. . .
 
 Resumo Camada Zero (all): 9/9 sem FAIL
 Pressione qualquer tecla para continuar. . .
