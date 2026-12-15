@@ -47,6 +47,10 @@
 #define DKISS_PMAX_DEF       255     /* 100% (255/255)                               */
 #define DKISS_PULSO_STEPS    3       /* +3 degraus no Manual Temporario (Purge)      */
 #define DKISS_PULSO_DELTA_C  (-2.50) /* meta Piso_Janela = Alvo_XMB - 2,50 C         */
+#define DKISS_PURGE_PWM_MIN    72      /* piso minimo do Purge em jogo (28.24%)      */
+#define DKISS_PURGE_PWM_HOT    80      /* entrada quente folga <= 2.00 C (31.37%)     */
+#define DKISS_PURGE_FOLGA_HOT  2.00    /* limiar de folga para PWM 80 (C)             */
+#define DKISS_PURGE_FOLGA_MID  2.50    /* limiar intermediario de folga para PWM 78 (C)*/
 
 /* Codigos opcionais de fase nos bits 8..11 de tel_flags (0 = modo padrao sem fases) */
 #define DKISS_TF_CENA_SHIFT  8

@@ -1,12 +1,12 @@
 # AUTOFAN_PRESETS.txt - Presets e Configuracao Dtools AutoFan (ps3-DTOOLS Lite r18)
-# embed_sha=9B8909BF
-# @DEF owner=1;modo=3;engine_nome=PID;alvo_xmb=68.75;alvo_cell=69.75;alvo_rsx=69.75;tol=2.00;boost_max=25.1
-# @DEF piso_modo=1;piso_pct=25.5;alvo_var=1;ps2_modo=0;ps2_fan=27.5;kiss_purge=1;purge_jogo_s=120;purge_xmb_s=30;gravar_logs=0
+# embed_sha=7B9F59E1
+# @DEF owner=1;modo=3;engine_nome=PID;alvo_xmb=68.75;alvo_cell=69.75;alvo_rsx=71.25;tol=2.00;boost_max=25.1
+# @DEF piso_modo=1;piso_pct=25.5;alvo_var=1;ps2_modo=0;ps2_fan=28.6;kiss_purge=1;purge_jogo_s=120;purge_xmb_s=30;gravar_logs=1
 # @DEF manual_pct=35.0;manual_ingame=0.0;clock_por_jogo=0;gpu_xmb=400;vram_xmb=500;gpu_jogo=450;vram_jogo=700
 # @DEF emerg_nome=PID;emerg_temp=80.00;emerg_desl=83.00;emerg_teste=0;emerg_atuar=1;emerg_desl_en=1
 # nome;xmb;cell;rsx;tol;boost;ps2;ps2_man;padrao;purge_jogo;purge_xmb
 P64+6;66.75;69.75;69.75;2.00;25.1;0.0;0;0;120;30
-P66+4;68.75;69.75;69.75;2.00;25.1;0.0;0;1;120;30
+P66+5;68.75;69.75;71.25;2.00;25.1;0.0;0;1;120;30
 # @P8CFG PLI=400,225,450,22,29,42,62,10;0;0x0F;0
 # @P8CFG TSM=125,75,2,1,4,10,200,5;-25;0x1B;0
 # @P8CFG FLC=250,300,120,40,45,12,75,20;0;0x1F;0
