@@ -2,7 +2,7 @@ PlayStation 3 Fan Control and Per-game Overclock or Underclock (webman 1.47.50h 
 
 <img width="762" height="469" alt="Auto_Fan_Scr1" src="https://github.com/user-attachments/assets/2d48a553-1f4b-4035-8af4-7efc6db6a520" />
 
-
+The PS2 mode clock speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
          
 <img width="1722" height="1055" alt="Auto_Fan_Scr2" src="https://github.com/user-attachments/assets/731540dc-06a5-44f5-827e-9aded445d5d8" />
 
