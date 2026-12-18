@@ -1,5 +1,14 @@
 Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50h. (last build update: 2026-12-15)
 
+The reading and practical application of the SB (Southbridge) sensor is a key differentiator.
+The three sensors are read as floating-point values; however, Webman discards the fractional part, which resulted in a 0.9°C lag in the readings. The original sampling rate was once every 3 seconds, but I improved this to 1Hz within the main loop of the Fan Control.
+
+A tip before installing any fan control plugin: have you ensured good pressure between the heatsink and the Cell BE and RSX processors? Did you use some kind of shim or spacer behind the board before tightening the clamps? This is important, regardless of whether or not you've performed a "delid."
+With my fan control setup, the fan starts at 20% speed during a cold boot
+then adjusts based on the temperature of the third sensor (the SB/Southbridge sensor).
+
+Generally, with an ambient temperature between 24°C and 26°C, I see fan speeds of 24% 26% during light workloads, and 28% 31% sometimes reaching 32% or 33% during demanding gameplay. These figures come from my own tests on a CHECHA00 model.
+
 Rigorous management is vital because the console lacks virtual memory (swap); if an .sprx file exhausts this small allocation, any native system action, such as opening the XMB while in-game or displaying a trophy, will fail, causing the console to freeze instantly.
 
 The PS3 has 256 MB of main RAM (XDR), but while a game is running, only about 2.5 MB (~1%) remains accessible to the VSH for .sprx plugins (it is prudent to leave a margin of ~10%, or 256 KB, free, leaving approximately 2.25 MB of usable space).
