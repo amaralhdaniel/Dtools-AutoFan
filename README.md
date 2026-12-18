@@ -31,18 +31,12 @@ The PS3 has 256 MB of main RAM (XDR), but while a game is running, only about 2.
 
 In general, careful PS3 owners know they need to use some form of temperature management; many use Webman (though many, unaware of the consequences, install multiple plugins, which consumes the console's limited memory). My Fan Control project will evolve into a modular design that uses as little RAM as possible, around 220 KB for the Fan Control itself.
 
-
-
-<img width="1722" height="1055" alt="Auto_Fan_Scr2" src="https://github.com/user-attachments/assets/055593c5-624a-4bc8-bc95-d56a3fc31a0d" />
-
-
+<img width="762" height="469" alt="Auto_Fan_Scr1" src="https://github.com/user-attachments/assets/685f8f12-e38d-4bce-8583-afa074626601" />
 
 The PS2 mode clock speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
 
 If you would like to have different overclock settings for each game, you can use the "Per-game Clock" feature. I have removed the configuration screen as a safety precaution... only modify this if you know what you are doing.
-
 The file is located at: /dev_hdd0/plugins/LOG_TEMP/AUTOFAN_CLOCKS.txt
-
 Whenever you launch a game, it records a line containing the current clock speeds set for (GPU in-game) and (VRAM in-game)—refer to the configuration screen mentioned above.
 
 The file follows this format:
