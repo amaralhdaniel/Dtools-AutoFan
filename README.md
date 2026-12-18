@@ -17,9 +17,6 @@ In general, careful PS3 owners know they need to use some form of temperature ma
 
 Coming soon: a modular build with optimized RAM usage. You won't need to keep everything loaded into RAM 100% of the time while playing—which risks causing freezes—since you'll only need the fan control (with an efficient algorithm) running. Other modules, such as FTP and the web server, will remain disabled by default, but you can enable them whenever you like via the VSH menu in the XMB. Stay tuned for updates—we'll be rolling them out regularly
 
-<img width="2720" height="1530" alt="AutoFan_Diagram" src="https://github.com/user-attachments/assets/da9034a8-b935-49d7-90f5-619ddd62fa14" />
-
-
 
 Read carefully and see how to install it in the [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) section. If all of this is too new for you, leave your question in [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) or ask someone for help.
 
@@ -65,4 +62,6 @@ Unified configuration panel at /setup.ps3 (supporting partial saves without a fu
 <img width="1280" height="960" alt="XMB" src="https://github.com/user-attachments/assets/0f2205ac-b235-47be-823d-7823e9fbafe4" />
 <img width="3508" height="3688" alt="Gow_Asc" src="https://github.com/user-attachments/assets/70c2b760-8edc-4a60-a6bd-786683208f5c" />
 
+
+<img width="2720" height="1530" alt="AutoFan_Diagram" src="https://github.com/user-attachments/assets/ece88f3e-b646-4ca4-868a-ea90b8eed581" />
 
