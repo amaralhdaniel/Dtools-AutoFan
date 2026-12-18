@@ -61,10 +61,13 @@ You can edit GPU-clock and VRAM-clock and save the file. When you click the [SAV
 You can choose between 4 fan control options, each with a different algorithm.
 
 
-1- FLC – Fuzzy Logic Control: Simply put, an algorithm widely used in data center cooling systems.
-2- PID – Proportional-Integral-Derivative: Used in Linux servers.
-3- PLI – Piecewise Linear Interpolation: Utilizes your console's original Syscon Duty tables, interpolated based on the temperature "target" value selected in the interface.
-4- TSM – Thermal State Machine: Systematic and methodical; it performs the fewest fan speed adjustments and reversals. It features a more complex logic, which required the most development time, and includes code that has persisted across several versions.
+FLC – Fuzzy Logic Control: Simply put, an algorithm widely used in data center cooling systems.
+
+PID – Proportional-Integral-Derivative: Used in Linux servers.
+
+PLI – Piecewise Linear Interpolation: Utilizes your console's original Syscon Duty tables, interpolated based on the temperature "target" value selected in the interface.
+
+TSM – Thermal State Machine: Systematic and methodical; it performs the fewest fan speed adjustments and reversals. It features a more complex logic, which required the most development time, and includes code that has persisted across several versions.
 
 
 How to install:
