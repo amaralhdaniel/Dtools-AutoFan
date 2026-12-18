@@ -72,10 +72,10 @@ Whenever you launch a game, it records a line containing the current clock speed
 
 The file follows this format:
 
-# AUTOFAN_CLOCKS.txt - clock RSX/VRAM por jogo (ps3-DTOOLS Lite v5.6, checkbox Clock por jogo). Pode editar.
-# c.CODIGO=rsx;vram;nome | rsx 300-1200 MHz (multiplo de 50), vram 300-1200 MHz (multiplo de 25) | c.PS1 e c.PS2: perfil unico
-# Codigo repetido: vale a primeira linha. Jogo novo: o programa acrescenta a linha no fim com o clock em uso.
-# embed_sha=EE8A8A35
+AUTOFAN_CLOCKS.txt - clock RSX/VRAM por jogo (ps3-DTOOLS Lite v5.6, checkbox Clock por jogo). Pode editar.
+c.CODIGO=rsx;vram;nome | rsx 300-1200 MHz (multiplo de 50), vram 300-1200 MHz (multiplo de 25) | c.PS1 e c.PS2: perfil unico
+Codigo repetido: vale a primeira linha. Jogo novo: o programa acrescenta a linha no fim com o clock em uso.
+embed_sha=EE8A8A35
 c.BLES00481=450;700;STREET FIGHTER Ⅳ
 c.BCUS98174=400;725;The Last of Us™
 c.BCUS98232=450;700;God of War: Ascension
