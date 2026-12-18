@@ -1,4 +1,7 @@
-Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50h. (last build update: 2026-12-15)
+PlayStation 3 Fan Control and ("Per-game Overclock" ) (webman 1.47.50h Fork ) (last build update: 2026-12-15)
+
+
+Dtools AutoFan is a non-destructive fork of webMAN MOD 1.47.50h.
 
 The reading and practical application of the SB (Southbridge) sensor is a key differentiator.
 The three sensors are read as floating-point values; however, Webman discards the fractional part, which resulted in a 0.9°C lag in the readings. The original sampling rate was once every 3 seconds, but I improved this to 1Hz within the main loop of the Fan Control.
@@ -56,7 +59,51 @@ Maintains global clock settings while allowing per-game clock configuration (via
 Unified configuration panel at /setup.ps3 (supporting partial saves without a full reload), an "Engine Setup" tab (P8), a status view at /cpursx.ps3 (displaying two lines of data and safety counters), an in-game overlay (triggered by SELECT+START), and the ability to suppress intrusive LED blinking and system popups
 
 <img width="1867" height="1649" alt="Dtools_AutoFan_Logs" src="https://github.com/user-attachments/assets/669b50a8-393d-4248-9c2a-c61cb6d38321" />
-<img width="1762" height="907" alt="01" src="https://github.com/user-attachments/assets/8436f0fc-fced-4fe9-abf2-bfea12c4e146" />
+
+<img width="762" height="469" alt="Auto_Fan_Scr1" src="https://github.com/user-attachments/assets/2d48a553-1f4b-4035-8af4-7efc6db6a520" />
+
+The PS2 mode clock speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
+
+If you would like to have different overclock settings for each game, you can use the "Per-game Clock" feature. I have removed the configuration screen as a safety precaution... only modify this if you know what you are doing.
+
+The file is located at: /dev_hdd0/plugins/LOG_TEMP/AUTOFAN_CLOCKS.txt
+
+Whenever you launch a game, it records a line containing the current clock speeds set for (GPU in-game) and (VRAM in-game)—refer to the configuration screen mentioned above.
+
+The file follows this format:
+
+# AUTOFAN_CLOCKS.txt - clock RSX/VRAM por jogo (ps3-DTOOLS Lite v5.6, checkbox Clock por jogo). Pode editar.
+# c.CODIGO=rsx;vram;nome | rsx 300-1200 MHz (multiplo de 50), vram 300-1200 MHz (multiplo de 25) | c.PS1 e c.PS2: perfil unico
+# Codigo repetido: vale a primeira linha. Jogo novo: o programa acrescenta a linha no fim com o clock em uso.
+# embed_sha=EE8A8A35
+c.BLES00481=450;700;STREET FIGHTER Ⅳ
+c.BCUS98174=400;725;The Last of Us™
+c.BCUS98232=450;700;God of War: Ascension
+c.BCES00006=450;700;MotorStorm™
+c.BCUS99247=450;700;Gran Turismo®6
+c.BCES00757=400;700;Uncharted 2: Among Thie
+c.PS1=450;700;modo PS1
+c.BCUS98229=450;700;God Of War® Collection
+c.PS2=450;700;modo PS2
+c.BLUS31146=450;700;Deadpool
+c.BLUS30405=450;700;Dantes Inferno™
+c.BLUS30978=450;650;Batman: Arkham City™
+c.BLUS31183=450;700;Rayman® Legends
+c.BLUS30557=450;700;Max Payne 3
+c.BLUS31141=450;700;Call of Duty®: Black O
+c.BLUS31368=450;700;DuckTales: Remastered
+c.BCUS98259=450;700;ICO™ and Shadow of th
+c.BLES01807=450;700;Grand Theft Auto V
+c.BLUS30976=450;700;Crysis®3
+c.BLUS30591=450;700;Call of Duty®: Black O
+c.BLES01128=450;700;Grand Theft Auto IV: Co
+c.BLUS30074=450;700;Guitar Hero III: Legends of Rock
+c.IRISMAN00=450;700;IRISMAN v4.91.2
+
+You can edit GPU-clock and VRAM-clock and save the file. When you click the [SAVE] button in the webman, it will re-enable the file.
+
+
+
 <img width="1722" height="1055" alt="02" src="https://github.com/user-attachments/assets/9c341af4-fbc6-44bb-8f64-7a86ca422576" />
 <img width="3508" height="1459" alt="Gow_Asc_" src="https://github.com/user-attachments/assets/f4b1704f-6be5-4e6f-9de9-8f8523dd31bc" />
 <img width="1280" height="960" alt="XMB" src="https://github.com/user-attachments/assets/0f2205ac-b235-47be-823d-7823e9fbafe4" />
