@@ -107,7 +107,7 @@ Coming soon: a modular build with optimized RAM usage. You won't need to keep ev
 Thank you to the PSL1GHT / ps3dev revitalization team..  especially bucanero and everyone else involved in the revival of ps3dev / PSL1GHT. The return of updated toolchains, pre-compiled versions, and active PRX support to the PS3 homebrew ecosystem makes a real difference.
 
 
-Thanks also to the RPCS3 PS3 emulator team.
+Thanks also to the RPCS3 PS3 emulator team  (Nekotekina, kd-11. elad335)
 
 
 ps3-DTOOLS AutoFan is currently being used in initial tests for the upcoming modular-based build.
