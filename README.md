@@ -105,5 +105,118 @@ Coming soon: a modular build with optimized RAM usage. You won't need to keep ev
 
 
 
+    Updates
+    June 17:  A complete Overhaul of PSL1GHT has been released. See post from bucanero
+    .There is an effort by a group of developer's that includes Apollo Save Tool creator [USER=48144]@bucanero[/USER] who recently stopped by the forum  to let us know about an effort being made by a group to reboot and update the PSL1GHT Open Source SDK. The goal is to help make it easier for future development on the PS3 and to attract new developer's and projects with an improved toolchain. [prebreak].[/prebreak] They have made a Discord to discuss and help bring this project back to life to update the SDK.  If you are interested in joining this effort to improve the open source SDK for the PS3, bucanero has provided the discord link where the group is working on this project.
+
+    psl1ght.png
+
+    [tabs][tab=via bucanero ]Hello guys
+
+
+    On the PSL1GHT topic, with a few other devs, we are trying to update and reboot the PSL1GHT open source PS3 sdk. We made a discord server to discuss steps and work on bringing some life back to the psl1ght sdk.
+
+
+    If anyone wants to join, here's a link: https://discord.gg/f7AQGJRyYN
+
+
+    I've got access to the ps3dev organization on Github, so we should have freedom to update repos, review and merge PRs, etc.
+
+
+    Everyone if invited to join, our aim is to bring the SDK up to date and make it simple for new devs to jump and start creating homebrew for the PS3.
+
+
+    [/tab][/tabs]
+
+
+    via Forum Discussion
+
+    https://www.psx-place.com/threads/compiling-open-source-ps3-toolchain-nowadays-in-2020.30030/post-423725
+
+
+    Discord Invite link
+
+    https://discord.gg/f7AQGJRyYN
+
+
+
+    Update (See Post below):
+
+    https://github.com/ps3dev/ps3dev/releases
+
+Thank you to the PSL1GHT / ps3dev revitalization team..  especially bucanero and everyone else involved in the revival of ps3dev / PSL1GHT. The return of updated toolchains, pre-compiled versions, and active PRX support to the PS3 homebrew ecosystem makes a real difference.
+
+
+Thanks also to the RPCS3 PS3 emulator team.
+
+
+ps3-DTOOLS AutoFan is currently being used in initial tests for the upcoming modular-based build.
+
+
+- Pre-compiled Linux toolchains:
+
+
+These allow for preliminary checks on the PowerPC architecture within Linux containers or WSL, eliminating the need to compile GCC from scratch.
+
+
+- Native PRX and prxgen support:
+
+
+Strengthens the initial validation of PRX file layouts, NIDs, and 8-byte function descriptors.
+
+
+- A clean workflow for GameOS .pkg files:
+
+
+Provides a 100% open-source, actively maintained path for our standalone installer (`EBOOT.BIN`).
+
+
+- Modernized testing environment:
+
+
+Enables the update of our lightweight PRX-loading test system, removing the dependency on obsolete toolchains from 2013.
+
+
+I am based in Brazil and have been working on this solo for some time; I humbly offer what I have developed for your review.
+
+(100% open source / contains no Sony code)
+
+
+- Utilization of the RPCS3 emulator.
+
+
+- CI executor for PRX (via RPCS3 HLE, no firmware required):
+
+
+Performs automated tests (smoke tests) for `sys_prx_load_module (480)` and `start_prepare (481)` on `.prx`/`.sprx` binaries, using the RPCS3 AppImage and control via the HLE library (`g_prx_list`). It does not require `dev_flash` and is ready for use in GitHub Actions.
+
+
+Static auditor for PPU64 / PRX / FSELF (written entirely in Python):
+
+
+- A script with no external dependencies (which unpacks FSELF files starting from offset 0x8000) capable of validating: 8-byte OPDs, 64 KB TOC limits, PT_SCE_PPURELA relocations, PPU64 stack frames (16-byte alignment + 288-byte "Red Zone"), LV2 64 KB page boundaries, and whitelists for safe VSH imports.
+
+
+- ABI compatibility checker (PSL1GHT × RPCS3):
+
+
+Extracts syscalls, NIDs, and structure layouts (LP64 / ATTRIBUTE_PRXPTR) from PSL1GHT headers and compares them against RPCS3's LV2/HLE source tables, aiming to identify discrepancies in signatures or sizes.
+
+
+If any of these tools prove useful for `ps3dev` CI or PRX workflows, I would be happy to extract the core logic from our project and share it with the community. Thank you, once again, for keeping PS3 development alive!
+
+
+Check out my project here on PSX-Place, in the PS3 Plugins section.
+
+
+Best regards,
+
+Daniel Amaral
+
+
+
+
+
+
 
 
