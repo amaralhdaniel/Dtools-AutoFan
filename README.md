@@ -104,46 +104,6 @@ Read carefully and see how to install it in the [Discussions]([https://github.co
 Coming soon: a modular build with optimized RAM usage. You won't need to keep everything loaded into RAM 100% of the time while playing—which risks causing freezes—since you'll only need the fan control (with an efficient algorithm) running. Other modules, such as FTP and the web server, will remain disabled by default, but you can enable them whenever you like via the VSH menu in the XMB. Stay tuned for updates—we'll be rolling them out regularly
 
 
-
-    Updates
-    June 17:  A complete Overhaul of PSL1GHT has been released. See post from bucanero
-    .There is an effort by a group of developer's that includes Apollo Save Tool creator [USER=48144]@bucanero[/USER] who recently stopped by the forum  to let us know about an effort being made by a group to reboot and update the PSL1GHT Open Source SDK. The goal is to help make it easier for future development on the PS3 and to attract new developer's and projects with an improved toolchain. [prebreak].[/prebreak] They have made a Discord to discuss and help bring this project back to life to update the SDK.  If you are interested in joining this effort to improve the open source SDK for the PS3, bucanero has provided the discord link where the group is working on this project.
-
-    psl1ght.png
-
-    [tabs][tab=via bucanero ]Hello guys
-
-
-    On the PSL1GHT topic, with a few other devs, we are trying to update and reboot the PSL1GHT open source PS3 sdk. We made a discord server to discuss steps and work on bringing some life back to the psl1ght sdk.
-
-
-    If anyone wants to join, here's a link: https://discord.gg/f7AQGJRyYN
-
-
-    I've got access to the ps3dev organization on Github, so we should have freedom to update repos, review and merge PRs, etc.
-
-
-    Everyone if invited to join, our aim is to bring the SDK up to date and make it simple for new devs to jump and start creating homebrew for the PS3.
-
-
-    [/tab][/tabs]
-
-
-    via Forum Discussion
-
-    https://www.psx-place.com/threads/compiling-open-source-ps3-toolchain-nowadays-in-2020.30030/post-423725
-
-
-    Discord Invite link
-
-    https://discord.gg/f7AQGJRyYN
-
-
-
-    Update (See Post below):
-
-    https://github.com/ps3dev/ps3dev/releases
-
 Thank you to the PSL1GHT / ps3dev revitalization team..  especially bucanero and everyone else involved in the revival of ps3dev / PSL1GHT. The return of updated toolchains, pre-compiled versions, and active PRX support to the PS3 homebrew ecosystem makes a real difference.
 
 
