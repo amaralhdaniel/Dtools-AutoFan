@@ -151,10 +151,10 @@ I am based in Brazil and have been working on this solo for some time; I humbly 
 Performs automated tests (smoke tests) for `sys_prx_load_module (480)` and `start_prepare (481)` on `.prx`/`.sprx` binaries, using the RPCS3 AppImage and control via the HLE library (`g_prx_list`). It does not require `dev_flash` and is ready for use in GitHub Actions.
 
 
-Static auditor for PPU64 / PRX / FSELF (written entirely in Python):
+- Static auditor for PPU64 / PRX / FSELF (written entirely in Python):
 
 
-- A script with no external dependencies (which unpacks FSELF files starting from offset 0x8000) capable of validating: 8-byte OPDs, 64 KB TOC limits, PT_SCE_PPURELA relocations, PPU64 stack frames (16-byte alignment + 288-byte "Red Zone"), LV2 64 KB page boundaries, and whitelists for safe VSH imports.
+A script with no external dependencies (which unpacks FSELF files starting from offset 0x8000) capable of validating: 8-byte OPDs, 64 KB TOC limits, PT_SCE_PPURELA relocations, PPU64 stack frames (16-byte alignment + 288-byte "Red Zone"), LV2 64 KB page boundaries, and whitelists for safe VSH imports.
 
 
 - ABI compatibility checker (PSL1GHT × RPCS3):
