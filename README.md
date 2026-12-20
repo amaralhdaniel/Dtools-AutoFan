@@ -1,3 +1,13 @@
+PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-20)
+
+
+<img width="1920" height="2090" alt="AUTOFAN_MODULAR_QUICK_GUIDE_LIGHT" src="https://github.com/user-attachments/assets/615e4d97-b2d7-4730-a5b4-b1b342b49d74" />
+
+
+
+
+
+
 PlayStation 3 Fan Control and Per-game Overclock or Underclock (webman 1.47.50h Fork ) (last build update: 2026-12-15)
 
 <img width="762" height="469" alt="Auto_Fan_Scr1" src="https://github.com/user-attachments/assets/2d48a553-1f4b-4035-8af4-7efc6db6a520" />
