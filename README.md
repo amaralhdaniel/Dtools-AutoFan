@@ -3,7 +3,9 @@ PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last bui
 CONTROLLES SHORTCUTS: (DUALSHOCK 3)
 
 L2+R2: VSH MENU (disable L2)
+
 L1+R1: popup1 temprature (disable L1)
+
 L3+R3: popup1 hardware/temprature/clocks/vsh ram free (disable L3)
 
 <img width="1920" height="2090" alt="AUTOFAN_MODULAR_QUICK_GUIDE_LIGHT" src="https://github.com/user-attachments/assets/62e34c81-efac-4c30-9aee-60aa1588211a" />
