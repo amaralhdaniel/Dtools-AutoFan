@@ -1,0 +1,44 @@
+{
+  "timestamp": "20261221_163723",
+  "arquitetura": "MODULAR_CAMADA_ZERO",
+  "selo": "APROVADO",
+  "duracao_s": 61.1,
+  "etapa1_lacunas": 0,
+  "etapa2_erros": 0,
+  "etapa3_erros": 0,
+  "notas_etapa2": [
+    "c0_modular_audit.py (C0.15-C0.21 + 7 suites C89/gnu99/UBSan): 6/6 PASS",
+    "test_p8_motores.py --no-asan: PASS"
+  ],
+  "notas_etapa3": [
+    "Etapa 3 reexecutada com -Wstack-usage=1024 no harness x64 (shadow space Windows).",
+    "test_p8_alto_esforco.py --estagio 3 --no-asan: PASS",
+    "dfan_vsh.sprx: 113769 B | SHA256=6BCEF19EE3E3E823...",
+    "wm_ftp.sprx: 21915 B | SHA256=1E26E9DB937500BE...",
+    "wm_mount.sprx: 29296 B | SHA256=33C77A151FEC7F18...",
+    "wm_xmb.sprx: 6192 B | SHA256=5D01C5679B079A3C...",
+    "artemis.sprx: 9881 B | SHA256=8CB1BADBBD1364BD..."
+  ],
+  "binarios": {
+    "dfan_vsh.sprx": {
+      "bytes": 113769,
+      "sha256": "6BCEF19EE3E3E8239D40E3D9AC6A3D9EE6F80FB9C872F148BE189E3218A1947B"
+    },
+    "wm_ftp.sprx": {
+      "bytes": 21915,
+      "sha256": "1E26E9DB937500BE4E3EFDF7F0CA8AF0F3C70A36C79A8F2039374F3A332BE5FA"
+    },
+    "wm_mount.sprx": {
+      "bytes": 29296,
+      "sha256": "33C77A151FEC7F18E9732CCCBC0BB654EDB85ECB4748F8CDD3708D896A15FB92"
+    },
+    "wm_xmb.sprx": {
+      "bytes": 6192,
+      "sha256": "5D01C5679B079A3CCC93E62D347797FEA83FE3C5B5F646D1DBB0288540223B38"
+    },
+    "artemis.sprx": {
+      "bytes": 9881,
+      "sha256": "8CB1BADBBD1364BD3B668018D30DEA8633BB26F582E47C0E4FA21A0B4F5514B7"
+    }
+  }
+}
