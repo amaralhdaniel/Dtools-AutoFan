@@ -1,4 +1,4 @@
-PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-20)
+PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-21)
 
 CONTROLLES SHORTCUTS: (DUALSHOCK 3)
 
