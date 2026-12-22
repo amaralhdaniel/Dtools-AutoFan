@@ -90,6 +90,7 @@ The current algorithms are:
 5- PLI – Piecewise Linear Interpolation: Utilizes your console's original Syscon duty tables, interpolated based on the temperature "target" value selected in the interface.
 
 6- TSM – Thermal State Machine: Systematic and methodical; it performs the fewest fan speed adjustments and reversals. It features a more complex logic—which required the most development time—and includes code that has persisted across several versions.
+
 -----------------------------------------------------------------------
 
 
