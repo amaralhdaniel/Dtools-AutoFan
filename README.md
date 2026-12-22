@@ -8,6 +8,7 @@ The project follows the KISS philosophy...  Keep it Simple,
 
 RAM usage is ~160 KB.
 The full installer is ~360 KB.
+
 **** AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
 
 -----------------------------------------------------------------------
