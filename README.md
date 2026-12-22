@@ -8,6 +8,57 @@ L1+R1: popup1 temprature (disable L1)
 
 L3+R3: popup1 hardware/temprature/clocks/vsh ram free (disable L3)
 
+
+
+Hello! This project focuses on preserving PS3 hardware—specifically models with backward compatibility, though it works on all versions.
+
+We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
+
+》》》  modify the Syscon EEPROM via UART with a new DUT table (TempU, TempD, etc.)... well, most people don’t have access to that.
+
+
+The Dtools AutoFan plugin features optimized RAM usage; it is modular,
+
+so you only need to keep enabled the features you actually intend to use.
+
+The full installer is ~360 KB, RAM consumption is minimal;
+
+
+My plugin utilizes all 9 of the Syscon’s DUT tables (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
+
+While those are certainly practical and well-defined, my approach employs four different closed-loop algorithms, 
+
+featuring double-precision readings and a 1 Hz refresh rate. This brings state-of-the-art fan control technology to the PS3. 
+
+Given the inherent limitation—the inability to read the actual power consumption (in watts) of the chips—this is the best possible solution; 
+
+in fact, I would argue that it yields better results than the fan control systems found in the PS4 or PS5.
+
+If you’d like to learn more or discuss this further, feel free to reach out!
+
+
+
+See below for some of the main functions you can access with it
+
+May I have your permission to talk about my project focused on the preservation of the PlayStation 3’s backward-compatible hardware, as well as features for quality-of-life improvements and game preservation? You can change the DVD and Blu-ray region settings on your CECHA00 model and play any game; see some of the key features below.
+
+Please feel free to ask questions or suggest new features! (AutoFan doesn’t make the console’s LED blink during boot or at any other time—flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.)
+
+It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
+
+AutoFan includes features like per-game clock settings (overclocking and underclocking), four different fan control options, a high-performance FTP server, Artemis functions, and PS2 auto-config (You can use it to manage files for unlocking frame rates in PS2 games), view detailed hardware configuration for your console, and much more. While these things could likely be done through other methods, this plugin brings everything together in one place.
+
+PS3 plugin for changing the region of games and movies on the console (BD region and DVD region)
+
+Leave the disc drive empty, install this plugin, and change the BD REGION and DVD REGION settings; the console will restart, then insert the disc into the drive and you're all set.
+
+Evilnat is just the raw "OS"; the Cobra payload automatically manages settings based on NTSC or PAL configurations, specifically regarding 60Hz vs. 50Hz, which alters the video mode for the PS1 BIOS. However, Cobra does not handle region settings for Blu-ray movies, DVDs, or PS2 games
+
+
+
+
+
+
 <img width="1920" height="2090" alt="AUTOFAN_MODULAR_QUICK_GUIDE_LIGHT" src="https://github.com/user-attachments/assets/62e34c81-efac-4c30-9aee-60aa1588211a" />
 
 
