@@ -30,7 +30,7 @@ L3+R3: popup1 hardware/temprature/clocks/vsh ram free (disable L3)
 
 -----------------------------------------------------------------------
 Brook Wingman XE 2
------------------------------------------------------------------------
+
 
 I recommend using the Brook Wingman XE 2 with a nice DualSense controller of your choice; it even works in PS2 mode! (Wingman, sponsor us! 😂)
 
