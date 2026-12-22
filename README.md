@@ -7,6 +7,7 @@ Hello! This project focuses on preserving PS3 hardware specifically models with 
 The project follows the KISS philosophy...  Keep it Simple,  
 
 》》》 RAM usage is ~160 KB. (VSH FREE ~2500kb)
+
 》》》 The full installer is ~360 KB.
 
  you only need to keep enabled the features you actually intend to use.
