@@ -4,20 +4,22 @@ PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last bui
 Hello! This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
 
 We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
+-----------------------------------------------------------------------
+》》》 the plugin features optimized RAM usage; it is modular, (in factory mode, consumption is ~160 KB) (VSH FREE ~2500kb) 
+》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
+-----------------------------------------------------------------------
+so you only need to keep enabled the features you actually intend to use.
+
+The full installer is ~360 KB, RAM consumption is minimal;
+-----------------------------------------------------------------------
+》》》 AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
+-----------------------------------------------------------------------
+
 
 》》》  modify the Syscon EEPROM via UART with a new DUT table (TempU, TempD, etc.)... well, most people don’t have access to that.
 
 Please feel free to ask questions or suggest new features!
 
-》》》 AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
-
-》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
-
-the plugin features optimized RAM usage; it is modular, (VSH FREE ~2500kb)
-
-so you only need to keep enabled the features you actually intend to use.
-
-The full installer is ~360 KB, RAM consumption is minimal;
 
 -----------------------------------------------------------------------
 CONTROLLES SHORTCUTS: (DUALSHOCK 3)
