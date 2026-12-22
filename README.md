@@ -6,13 +6,17 @@ Hello! This project focuses on preserving PS3 hardware specifically models with 
 -----------------------------------------------------------------------
 The project follows the KISS philosophy...  Keep it Simple,  
 
-RAM usage is ~160 KB.
-The full installer is ~360 KB.
+》》》 RAM usage is ~160 KB. (VSH FREE ~2500kb)
+》》》 The full installer is ~360 KB.
+
+ you only need to keep enabled the features you actually intend to use.
+
+》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
+
 
 **** AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
 
 -----------------------------------------------------------------------
-
 
 Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it can reach 76°C before the fan speed increases.
 
@@ -23,25 +27,7 @@ My target temperature is also around 70°C. You can set it to whatever you like 
 We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
 
 
-》》》 the plugin features optimized RAM usage; it is modular, (in factory mode, consumption is ~160 KB) (VSH FREE ~2500kb) 
-
-
-》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
-
- 
- you only need to keep enabled the features you actually intend to use.
-
-The full installer is ~360 KB
-
-
 The downside of using fixed steps is that you can't keep the fan speed as low as possible for your target temperature; you might have noticed the temperature being lower than your target, but with a higher fan speed than you wanted—or perhaps it ended up being warmer? I doubt it... Anyway, I agree that there are many advantages to not messing with any plugins. Still, I was curious about having the fan speed exactly "where I want it," and today I’ve managed to achieve that through four different methods—though one or two were discarded because they weren't practical (they required hardware "calibration").
-
-
-
-
-
-
-
 
 
 》》》  modify the Syscon EEPROM via UART with a new DUT table (TempU, TempD, etc.)... well, most people don’t have access to that.
