@@ -14,7 +14,7 @@ The full installer is ~360 KB.
 -----------------------------------------------------------------------
 
 
-Here’s the reality: the factory Syscon on the CECHA model runs very hot—it can reach 76°C before the fan speed increases.
+Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it can reach 76°C before the fan speed increases.
 
 
 My target temperature is also around 70°C. You can set it to whatever you like 58°C? Sure! You’ll get the best lowest possible fan speed for your target temperature.
