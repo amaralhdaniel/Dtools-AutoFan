@@ -6,7 +6,6 @@ Hello! This project focuses on preserving PS3 hardware specifically models with 
 -----------------------------------------------------------------------
 The project follows the KISS philosophy...  Keep it Simple,  
 
-The Fan Control is a ♫♫ SMOOTH OPERATOR ♫♫ 😂
 
 》》》 RAM usage is ~160 KB. (VSH FREE ~2500kb)
 
@@ -14,7 +13,9 @@ The Fan Control is a ♫♫ SMOOTH OPERATOR ♫♫ 😂
 
  you only need to keep enabled the features you actually intend to use.
 
-》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
+》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features
+
+》》》 Fan controller with 1Hz precision and four high-performance algorithms. (The Fan Control is a ♫♫ SMOOTH OPERATOR ♫♫ 😂)
 
 
 **** AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
