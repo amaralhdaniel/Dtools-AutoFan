@@ -1,5 +1,15 @@
 PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-21)
 
+
+Hello! This project focuses on preserving PS3 hardware—specifically models with backward compatibility, though it works on all versions.
+
+We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
+
+》》》  modify the Syscon EEPROM via UART with a new DUT table (TempU, TempD, etc.)... well, most people don’t have access to that.
+
+
+-----------------------------------------------------------------------
+
 CONTROLLES SHORTCUTS: (DUALSHOCK 3)
 
 L2+R2: VSH MENU (disable L2)
@@ -8,13 +18,8 @@ L1+R1: popup1 temprature (disable L1)
 
 L3+R3: popup1 hardware/temprature/clocks/vsh ram free (disable L3)
 
+-----------------------------------------------------------------------
 
-
-Hello! This project focuses on preserving PS3 hardware—specifically models with backward compatibility, though it works on all versions.
-
-We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
-
-》》》  modify the Syscon EEPROM via UART with a new DUT table (TempU, TempD, etc.)... well, most people don’t have access to that.
 
 
 The Dtools AutoFan plugin features optimized RAM usage; it is modular,
