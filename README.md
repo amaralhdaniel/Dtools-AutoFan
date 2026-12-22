@@ -42,9 +42,9 @@ While those are certainly practical and well-defined, my approach employs four d
 
 featuring double-precision readings and a 1 Hz refresh rate. This brings state-of-the-art fan control technology to the PS3. 
 
-Given the inherent limitation—the inability to read the actual power consumption (in watts) of the chips—this is the best possible solution; 
+Given the inherent limitation, the inability to read the actual power consumption (in watts) of the chips—this is the best possible solution; 
 
-in fact, I would argue that it yields better results than the fan control systems found in the PS4 or PS5.
+in fact, I would argue that it yields better results than the fan control systems found in the PS4 or PS5. (Fan control for PS4 or PS5? Who knows!)
 
 If you’d like to learn more or discuss this further, feel free to reach out!
 
