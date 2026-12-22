@@ -1,4 +1,4 @@
-PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-21)
+PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-22)
 -----------------------------------------------------------------------
 
 Hello! This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
@@ -105,6 +105,40 @@ Given the inherent limitation, the inability to read the actual power consumptio
 in fact, I would argue that it yields better results than the fan control systems found in the PS4 or PS5. (Fan control for PS4 or PS5? Who knows!)
 
 If you’d like to learn more or discuss this further, feel free to reach out!
+
+-----------------------------------------------------------------------
+
+Current "Legacy" Code Control (2026-12-22)
+
+Fan Control Engines: 0.0%
+
+Clocks/YAML: 13.1%
+
+Host Contracts (IPC/PRX/IDX): 3.0%
+
+PS3HEN Layer : 100.0%
+
+
+ON-DEMAND VIA VSH MENU
+
+
+FTP (wm_ftp.sprx)                :  4.1%  
+Mount / Scanner (wm_mount.sprx)  : 20.0%  
+Cobra Mount / PS2CFG (header)    : 45.0%  
+Proxy XMB (wm_xmb.sprx)          : 35.0% 
+Artemis (artemis.sprx)           : 30.0%
+PS2 .CONFIG                      :  4.2%
+
+
+PKG Installer (PSL1GHT)         : 80.1%
+
+
+NOT IMPLEMENTED (0 KB in VSH)
+
+HTTP Web Server (wm_www.sprx)    :  - 
+VshFpsCounter.sprx               :  -  
+
+
 
 -----------------------------------------------------------------------
 
