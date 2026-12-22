@@ -17,10 +17,15 @@ ON-DEMAND VIA VSH MENU
 
 
 FTP (wm_ftp.sprx)                :  4.1%  
+
 Mount / Scanner (wm_mount.sprx)  : 20.0%  
+
 Cobra Mount / PS2CFG (header)    : 45.0%  
+
 Proxy XMB (wm_xmb.sprx)          : 35.0% 
+
 Artemis (artemis.sprx)           : 30.0%
+
 PS2 .CONFIG                      :  4.2%
 
 
