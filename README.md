@@ -6,6 +6,8 @@ Hello! This project focuses on preserving PS3 hardware specifically models with 
 -----------------------------------------------------------------------
 The project follows the KISS philosophy...  Keep it Simple,  
 
+The Fan Control is a ♫♫ SMOOTH OPERATOR ♫♫ 😂
+
 》》》 RAM usage is ~160 KB. (VSH FREE ~2500kb)
 
 》》》 The full installer is ~360 KB.
