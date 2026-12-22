@@ -3,6 +3,20 @@ PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last bui
 
 Hello! This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
 
+-----------------------------------------------------------------------
+The project follows the KISS philosophy...  Keep it Simple,  
+RAM usage is ~160 KB.
+The full installer is ~360 KB.
+**** AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
+-----------------------------------------------------------------------
+
+
+Here’s the reality: the factory Syscon on the CECHA model runs very hot—it can reach 76°C before the fan speed increases.
+
+
+My target temperature is also around 70°C. You can set it to whatever you like 58°C? Sure! You’ll get the best lowest possible fan speed for your target temperature.
+
+
 We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
 
 
@@ -16,7 +30,13 @@ We are looking for volunteers to test the project, provide honest feedback, and 
 
 The full installer is ~360 KB
 
-**** AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
+
+The downside of using fixed steps is that you can't keep the fan speed as low as possible for your target temperature; you might have noticed the temperature being lower than your target, but with a higher fan speed than you wanted—or perhaps it ended up being warmer? I doubt it... Anyway, I agree that there are many advantages to not messing with any plugins. Still, I was curious about having the fan speed exactly "where I want it," and today I’ve managed to achieve that through four different methods—though one or two were discarded because they weren't practical (they required hardware "calibration").
+
+
+
+
+
 
 
 
@@ -43,6 +63,25 @@ I recommend using the Brook Wingman XE 2 with a nice DualSense controller of you
 
 
 -----------------------------------------------------------------------
+
+I’ve tested several different methods, including the one you mentioned:
+
+1- Fixed steps (a solid, straightforward approach that works well).
+
+2- Linear PWM ramp.
+
+The current algorithms are:
+
+3- FLC – Fuzzy Logic Control: Simply put, an algorithm widely used in data center cooling systems.
+
+4- PID – Proportional-Integral-Derivative: Used in Linux servers.
+
+5- PLI – Piecewise Linear Interpolation: Utilizes your console's original Syscon duty tables, interpolated based on the temperature "target" value selected in the interface.
+
+6- TSM – Thermal State Machine: Systematic and methodical; it performs the fewest fan speed adjustments and reversals. It features a more complex logic—which required the most development time—and includes code that has persisted across several versions.
+-----------------------------------------------------------------------
+
+
 AutoFan plugin utilizes all 9 of the Syscon’s DUT tables (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
 
 While those are certainly practical and well-defined, my approach employs four different closed-loop algorithms, 
@@ -178,11 +217,6 @@ Read carefully and see how to install it in the [Discussions]([https://github.co
 
 
 
-
-<img width="2720" height="1530" alt="AutoFan_Diagram" src="https://github.com/user-attachments/assets/b1b66886-50a1-490c-bfe0-b788e75be25a" />
-
-
-Coming soon: a modular build with optimized RAM usage. You won't need to keep everything loaded into RAM 100% of the time while playing—which risks causing freezes—since you'll only need the fan control (with an efficient algorithm) running. Other modules, such as FTP and the web server, will remain disabled by default, but you can enable them whenever you like via the VSH menu in the XMB. Stay tuned for updates—we'll be rolling them out regularly
 
 
 Thank you to the PSL1GHT / ps3dev revitalization team..  especially bucanero and everyone else involved in the revival of ps3dev / PSL1GHT. The return of updated toolchains, pre-compiled versions, and active PRX support to the PS3 homebrew ecosystem makes a real difference.
