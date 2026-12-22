@@ -27,6 +27,20 @@ Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it c
 
 My target temperature is also around 70°C. You can set it to whatever you like 58°C? Sure! You’ll get the best lowest possible fan speed for your target temperature.
 
+For the CECHA model, the "sweet spot" balancing low temperatures against fan speed and noise
+
+
+》》》 55 - 58°C ( With a "delid" performed, temperatures become achievable at a fan speed of about 35–37% (you can test this yourself at home by setting a fixed fan speed using your Evilnat + Cobra CFW);
+
+》》》 58 - 64°C is the second range,
+
+》》》 64 – 68°C the third,
+
+》》》 68 – 72°C the fourth;
+
+
+》》》 Beyond that, it’s just extra heat with no significant gain in rotational speed (this applies to a room at 24–26 °C). The poor heatsink can only blow ambient air—if that air is already hot, we’ve got a problem.
+
 
 We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
 
