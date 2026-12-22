@@ -30,7 +30,7 @@ The full installer is ~360 KB, RAM consumption is minimal;
 
 -----------------------------------------------------------------------
 
-My plugin utilizes all 9 of the Syscon’s DUT tables (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
+AutoFan plugin utilizes all 9 of the Syscon’s DUT tables (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
 
 While those are certainly practical and well-defined, my approach employs four different closed-loop algorithms, 
 
