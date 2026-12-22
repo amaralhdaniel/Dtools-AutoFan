@@ -42,6 +42,10 @@ For the CECHA model, the "sweet spot" balancing low temperatures against fan spe
 》》》 Beyond that, it’s just extra heat with no significant gain in rotational speed (this applies to a room at 24–26 °C). The poor heatsink can only blow ambient air—if that air is already hot, we’ve got a problem.
 
 
+A tip before installing any fan control plugin: have you ensured good pressure between the heatsink and the Cell BE and RSX processors? Did you use some kind of shim or spacer behind the board before tightening the clamps? This is important, regardless of whether or not you've performed a "delid." With my fan control setup, the fan starts at 20% speed during a cold boot then adjusts based on the temperature of the third sensor (the SB/Southbridge sensor).
+
+Generally, with an ambient temperature between 24°C and 26°C, I see fan speeds of 24% 26% during light workloads, and 28% 31% sometimes reaching 32% or 33% during demanding gameplay. These figures come from my own tests on a CHECHA00 model.
+
 We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
 
 
