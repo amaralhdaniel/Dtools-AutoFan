@@ -13,7 +13,7 @@ Please feel free to ask questions or suggest new features!
 
 》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
 
-The Dtools AutoFan plugin features optimized RAM usage; it is modular,
+the plugin features optimized RAM usage; it is modular, (VSH FREE ~2500kb)
 
 so you only need to keep enabled the features you actually intend to use.
 
