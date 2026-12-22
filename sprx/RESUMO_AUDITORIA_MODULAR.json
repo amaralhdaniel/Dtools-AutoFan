@@ -1,8 +1,8 @@
 {
-  "timestamp": "20261221_163723",
+  "timestamp": "20261221_235059",
   "arquitetura": "MODULAR_CAMADA_ZERO",
   "selo": "APROVADO",
-  "duracao_s": 61.1,
+  "duracao_s": 60.67,
   "etapa1_lacunas": 0,
   "etapa2_erros": 0,
   "etapa3_erros": 0,
@@ -13,32 +13,32 @@
   "notas_etapa3": [
     "Etapa 3 reexecutada com -Wstack-usage=1024 no harness x64 (shadow space Windows).",
     "test_p8_alto_esforco.py --estagio 3 --no-asan: PASS",
-    "dfan_vsh.sprx: 113769 B | SHA256=6BCEF19EE3E3E823...",
-    "wm_ftp.sprx: 21915 B | SHA256=1E26E9DB937500BE...",
-    "wm_mount.sprx: 29296 B | SHA256=33C77A151FEC7F18...",
-    "wm_xmb.sprx: 6192 B | SHA256=5D01C5679B079A3C...",
-    "artemis.sprx: 9881 B | SHA256=8CB1BADBBD1364BD..."
+    "dfan_vsh.sprx: 140633 B | SHA256=49BE172AFB8796AA...",
+    "wm_ftp.sprx: 21915 B | SHA256=9894452C78EDAE9C...",
+    "wm_mount.sprx: 29296 B | SHA256=777E67F21ED32744...",
+    "wm_xmb.sprx: 6192 B | SHA256=98DDF2E73B92679B...",
+    "artemis.sprx: 9881 B | SHA256=E6CE46E88B2920F2..."
   ],
   "binarios": {
     "dfan_vsh.sprx": {
-      "bytes": 113769,
-      "sha256": "6BCEF19EE3E3E8239D40E3D9AC6A3D9EE6F80FB9C872F148BE189E3218A1947B"
+      "bytes": 140633,
+      "sha256": "49BE172AFB8796AAF1B286DCA81A74C760F5347B92219FD420C8EFEE862A9AAA"
     },
     "wm_ftp.sprx": {
       "bytes": 21915,
-      "sha256": "1E26E9DB937500BE4E3EFDF7F0CA8AF0F3C70A36C79A8F2039374F3A332BE5FA"
+      "sha256": "9894452C78EDAE9C903D5D579620032C9B6A28A759C03486B214D868545C72F7"
     },
     "wm_mount.sprx": {
       "bytes": 29296,
-      "sha256": "33C77A151FEC7F18E9732CCCBC0BB654EDB85ECB4748F8CDD3708D896A15FB92"
+      "sha256": "777E67F21ED3274418DF58650DC2956875F5D9938EF70FD72A49EF1B047D22E1"
     },
     "wm_xmb.sprx": {
       "bytes": 6192,
-      "sha256": "5D01C5679B079A3CCC93E62D347797FEA83FE3C5B5F646D1DBB0288540223B38"
+      "sha256": "98DDF2E73B92679B494BD64FADDB3C513AB0BB0F77023172AC63F9FA29D08F38"
     },
     "artemis.sprx": {
       "bytes": 9881,
-      "sha256": "8CB1BADBBD1364BD3B668018D30DEA8633BB26F582E47C0E4FA21A0B4F5514B7"
+      "sha256": "E6CE46E88B2920F28578610DE43C93B3E4E60416E64BF5AF7E98EEC6B5A0FF42"
     }
   }
 }
