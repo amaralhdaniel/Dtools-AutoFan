@@ -14,8 +14,7 @@ We are looking for volunteers to test the project, provide honest feedback, and 
  
  you only need to keep enabled the features you actually intend to use.
 
-The full installer is ~360 KB, RAM consumption is minimal;
-
+The full installer is ~360 KB
 
 **** AutoFan doesn’t make the console’s LED blink during boot or at any other time flashing yellow lights tend to make PS3 users nervous! 😂 webMAN has a habit of scaring people.
 
