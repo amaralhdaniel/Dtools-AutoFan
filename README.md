@@ -4,39 +4,39 @@ PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last bui
 
 Current "Legacy" Code Control (2026-12-22)
 
-Fan Control Engines: 0.0%
+0.0% - Fan Control Engines
 
-Clocks/YAML: 13.1%
+13.1% - Clocks/YAML
 
-Host Contracts (IPC/PRX/IDX): 3.0%
+3.0% - Host Contracts (IPC/PRX/IDX)
 
-PS3HEN Layer : 100.0%
+100.0% - PS3HEN Layer
 
 
 ON-DEMAND VIA VSH MENU
 
 
-FTP (wm_ftp.sprx)                :  4.1%  
+4.1% - FTP  
 
-Mount / Scanner (wm_mount.sprx)  : 20.0%  
+20.0% - Game Mount / Scanner  
 
-Cobra Mount / PS2CFG (header)    : 45.0%  
+45.0% - Cobra Mount / PS2CFG (header)
 
-Proxy XMB (wm_xmb.sprx)          : 35.0% 
+35.0% - Proxy XMB 
 
-Artemis (artemis.sprx)           : 30.0%
+30.0% - Artemis
 
-PS2 .CONFIG                      :  4.2%
-
-
-PKG Installer (PSL1GHT)          : 80.1%
+4.2% - PS2 .CONFIG
 
 
-NOT IMPLEMENTED (0 KB in VSH)
+80.1% - PKG Installer (PSL1GHT)
 
-HTTP Web Server                  :  - 
 
-VshFpsCounter                    :  -  
+NOT IMPLEMENTED
+
+0% - HTTP Web Server
+
+0% - VshFpsCounter
 
 
 -----------------------------------------------------------------------
