@@ -1,7 +1,7 @@
 PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-21)
 -----------------------------------------------------------------------
 
-Hello! This project focuses on preserving PS3 hardware—specifically models with backward compatibility, though it works on all versions.
+Hello! This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
 
 We are looking for volunteers to test the project, provide honest feedback, and suggest new features.
 
