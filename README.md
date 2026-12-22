@@ -29,6 +29,13 @@ L1+R1: popup1 temprature (disable L1)
 L3+R3: popup1 hardware/temprature/clocks/vsh ram free (disable L3)
 
 -----------------------------------------------------------------------
+Brook Wingman XE 2
+-----------------------------------------------------------------------
+
+I recommend using the Brook Wingman XE 2 with a nice DualSense controller of your choice; it even works in PS2 mode! (Wingman, sponsor us! 😂)
+
+
+-----------------------------------------------------------------------
 AutoFan plugin utilizes all 9 of the Syscon’s DUT tables (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
 
 While those are certainly practical and well-defined, my approach employs four different closed-loop algorithms, 
