@@ -7,6 +7,8 @@ We are looking for volunteers to test the project, provide honest feedback, and 
 
 
 》》》 the plugin features optimized RAM usage; it is modular, (in factory mode, consumption is ~160 KB) (VSH FREE ~2500kb) 
+
+
 》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features a fan controller with 1Hz precision and four high-performance algorithms.
 
  
