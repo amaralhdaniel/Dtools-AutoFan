@@ -1,5 +1,5 @@
 PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular (last build update: 2026-12-21)
-
+-----------------------------------------------------------------------
 
 Hello! This project focuses on preserving PS3 hardware—specifically models with backward compatibility, though it works on all versions.
 
@@ -28,6 +28,7 @@ so you only need to keep enabled the features you actually intend to use.
 
 The full installer is ~360 KB, RAM consumption is minimal;
 
+-----------------------------------------------------------------------
 
 My plugin utilizes all 9 of the Syscon’s DUT tables (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
 
@@ -41,7 +42,7 @@ in fact, I would argue that it yields better results than the fan control system
 
 If you’d like to learn more or discuss this further, feel free to reach out!
 
-
+-----------------------------------------------------------------------
 
 See below for some of the main functions you can access with it
 
@@ -59,7 +60,7 @@ Leave the disc drive empty, install this plugin, and change the BD REGION and DV
 
 Evilnat is just the raw "OS"; the Cobra payload automatically manages settings based on NTSC or PAL configurations, specifically regarding 60Hz vs. 50Hz, which alters the video mode for the PS1 BIOS. However, Cobra does not handle region settings for Blu-ray movies, DVDs, or PS2 games
 
-
+-----------------------------------------------------------------------
 
 
 
