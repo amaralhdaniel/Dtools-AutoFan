@@ -2,15 +2,9 @@ PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular
 
 pkg folder: last build update: 2026-12-23 
 
-Dtools Webman Fork
+Dtools Webman Fork pkg_1.47.50h folder: last build update: 2026-12-23
 
-pkg_1.47.50h folder:   
-
-
-last build update: 2026-12-23
-
-backup build update: 2026-12-15
-
+Dtools Webman Fork pkg_1.47.50h folder: backup build update: 2026-12-15
 
 
 -----------------------------------------------------------------------
