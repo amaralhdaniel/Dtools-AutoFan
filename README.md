@@ -9,45 +9,6 @@ Dtools Webman Fork pkg_1.47.50h folder: backup build update: 2026-12-15
 
 -----------------------------------------------------------------------
 
-Current "Legacy" Code Control
-
-0.0% - Fan Control Engines
-
-13.1% - Clocks/YAML
-
-3.0% - Host Contracts (IPC/PRX/IDX)
-
-100.0% - PS3HEN Layer
-
-
-ON-DEMAND VIA VSH MENU
-
-
-4.1% - FTP  (High-performance FTP server, with virtual _tar compatibility)
-
-20.0% - Game Mount / Scanner  
-
-45.0% - Cobra Mount / PS2CFG (header)
-
-35.0% - Proxy XMB 
-
-30.0% - Artemis
-
-4.2% - PS2 .CONFIG
-
-
-80.1% - PKG Installer (PSL1GHT)
-
-
-NOT IMPLEMENTED
-
-0% - HTTP Web Server
-
-0% - VshFpsCounter
-
-
------------------------------------------------------------------------
-
 Hello! This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
 
 -----------------------------------------------------------------------
@@ -167,6 +128,47 @@ PS3 plugin for changing the region of games and movies on the console (BD region
 Leave the disc drive empty, install this plugin, and change the BD REGION and DVD REGION settings; the console will restart, then insert the disc into the drive and you're all set.
 
 Evilnat is just the raw "OS"; the Cobra payload automatically manages settings based on NTSC or PAL configurations, specifically regarding 60Hz vs. 50Hz, which alters the video mode for the PS1 BIOS. However, Cobra does not handle region settings for Blu-ray movies, DVDs, or PS2 games
+
+-----------------------------------------------------------------------
+
+
+
+Current "Legacy" Code Control
+
+0.0% - Fan Control Engines
+
+13.1% - Clocks/YAML
+
+3.0% - Host Contracts (IPC/PRX/IDX)
+
+100.0% - PS3HEN Layer
+
+
+ON-DEMAND VIA VSH MENU
+
+
+4.1% - FTP  (High-performance FTP server, with virtual _tar compatibility)
+
+20.0% - Game Mount / Scanner  
+
+45.0% - Cobra Mount / PS2CFG (header)
+
+35.0% - Proxy XMB 
+
+30.0% - Artemis
+
+4.2% - PS2 .CONFIG
+
+
+80.1% - PKG Installer (PSL1GHT)
+
+
+NOT IMPLEMENTED
+
+0% - HTTP Web Server
+
+0% - VshFpsCounter
+
 
 -----------------------------------------------------------------------
 
