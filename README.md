@@ -173,9 +173,7 @@ NOT IMPLEMENTED
 -----------------------------------------------------------------------
 
 
-
-
-<img width="1920" height="2090" alt="AUTOFAN_MODULAR_QUICK_GUIDE_LIGHT" src="https://github.com/user-attachments/assets/62e34c81-efac-4c30-9aee-60aa1588211a" />
+<img width="1920" height="1710" alt="AUTOFAN_MODULAR_QUICK_GUIDE_LIGHT_20261223_r2" src="https://github.com/user-attachments/assets/1be69de6-8c47-48be-bf15-fdb2c9bf9b93" />
 
 
 
