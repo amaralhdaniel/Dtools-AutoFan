@@ -9,7 +9,7 @@ Dtools Webman Fork pkg_1.47.50h folder: backup build update: 2026-12-15
 
 -----------------------------------------------------------------------
 
-Current "Legacy" Code Control (2026-12-22)
+Current "Legacy" Code Control
 
 0.0% - Fan Control Engines
 
