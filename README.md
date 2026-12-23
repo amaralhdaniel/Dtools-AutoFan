@@ -16,7 +16,7 @@ Current "Legacy" Code Control (2026-12-22)
 ON-DEMAND VIA VSH MENU
 
 
-4.1% - FTP  
+4.1% - FTP  (High-performance FTP server, with virtual _tar compatibility)
 
 20.0% - Game Mount / Scanner  
 
