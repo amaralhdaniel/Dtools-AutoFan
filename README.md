@@ -238,30 +238,12 @@ PLI – Piecewise Linear Interpolation: Utilizes your console's original Syscon 
 TSM – Thermal State Machine: Systematic and methodical; it performs the fewest fan speed adjustments and reversals. It features a more complex logic, which required the most development time, and includes code that has persisted across several versions.
 
 
-How to install:
 
-1 - If you are currently using the "Full" version of webMAN, you can proceed with this version; you may download and install webMAN MOD 1.47.50e.
-2 - Check the webMAN installation on your console by looking at this file: /dev_hdd0/boot_plugins.txt
-/dev_hdd0/plugins/webftp_server_full.sprx
-3 - Download the file from the sprx/webftp_server_full.sprx path in this repository and keep it handy.
-
-ATTENTION
-
-If your boot_plugins.txt file contains /dev_hdd0/plugins/webftp_server.sprx,
-you must rename it (or update the entry) on your console to /dev_hdd0/plugins/webftp_server_full.sprx,
-OR you can simply rename the webftp_server_full.sprx binary file to webftp_server.sprx.
-Keep a fresh copy of the webMAN MOD 1.47.50e installer on hand in case you wish to revert to the original version.
-Restart your console and test the fork.
 
 Test console:
 
 Hardware: CECHA00 - COK14 - CEL90 - RSX90/B03
 MULLION - CXR713 - SYS201 - K1
-
-
-
-Read carefully and see how to install it in the [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) section. If all of this is too new for you, leave your question in [Discussions]([https://github.com](https://github.com/amaralhdaniel/Dtools-AutoFan/discussions/1)) or ask someone for help.
-
 
 
 
