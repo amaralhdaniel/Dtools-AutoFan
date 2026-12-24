@@ -1,3 +1,10 @@
+PS3 UserLand.... it's coming guys.. RPCS3 testing 1, 2, 3... testing 
+
+<img width="1919" height="1149" alt="USL_DFAN" src="https://github.com/user-attachments/assets/178c4920-16e4-4f97-b914-17219da0e6dd" />
+
+
+
+
 PlayStation 3 Fan Control and Per-game Overclock or Underclock Modular
 
 pkg folder: last build update: 2026-12-23 
