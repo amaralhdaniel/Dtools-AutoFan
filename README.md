@@ -174,14 +174,8 @@ NOT IMPLEMENTED
 
 
 
-PlayStation 3 Fan Control and Per-game Overclock or Underclock (webman 1.47.50h Fork ) (last build update: 2026-12-15)
-
-<img width="762" height="469" alt="Auto_Fan_Scr1" src="https://github.com/user-attachments/assets/2d48a553-1f4b-4035-8af4-7efc6db6a520" />
-
 The PS2 mode clock speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
          
-<img width="1722" height="1055" alt="Auto_Fan_Scr2" src="https://github.com/user-attachments/assets/731540dc-06a5-44f5-827e-9aded445d5d8" />
-
 
 The reading and practical application of the SB (Southbridge) sensor is a key differentiator.
 The three sensors are read as floating-point values; however, Webman discards the fractional part, which resulted in a 0.9°C lag in the readings. The original sampling rate was once every 3 seconds, but I improved this to 1Hz within the main loop of the Fan Control.
