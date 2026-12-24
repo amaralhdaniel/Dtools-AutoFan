@@ -2,6 +2,8 @@ PS3 UserLand.... it's coming guys.. RPCS3 testing 1, 2, 3... testing
 
 Hey everyone, if you liked this and would like to help out, please click the star on GitHub—it really makes a difference! A new version is coming soon.
 
+I also like the XMB, The AutoFan plugin will offer a third way to set up/load games—providing three different methods in total. (There are some technical advantages: the free memory available for plugins in the XMB is 2.5 MB, whereas in the GameOS layer, it’s 200 MB. Also, my daughter doesn’t really care much for the PS3, she’s autistic and got used to handling the PS3’s disc tray, but the XMB is just too complicated for her.) Anyway, that’s it.. I hope you all like it!
+
 
 <img width="1919" height="1149" alt="USL_DFAN" src="https://github.com/user-attachments/assets/178c4920-16e4-4f97-b914-17219da0e6dd" />
 
