@@ -1,5 +1,8 @@
 PS3 UserLand.... it's coming guys.. RPCS3 testing 1, 2, 3... testing 
 
+Hey everyone, if you liked this and would like to help out, please click the star on GitHub—it really makes a difference! A new version is coming soon.
+
+
 <img width="1919" height="1149" alt="USL_DFAN" src="https://github.com/user-attachments/assets/178c4920-16e4-4f97-b914-17219da0e6dd" />
 
 
