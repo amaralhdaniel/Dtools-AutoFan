@@ -8,6 +8,9 @@ I also like the XMB, The AutoFan plugin will offer a third way to set up/load ga
 <img width="1707" height="997" alt="USL_DFAN1" src="https://github.com/user-attachments/assets/08eb11c9-28df-4088-a6d2-e60de0c65c51" />
 
 
+<img width="1919" height="1149" alt="USL_DFAN2" src="https://github.com/user-attachments/assets/ea712d3b-4945-4b36-b7d7-b22bad2226be" />
+
+
 
 <img width="1919" height="1149" alt="USL_DFAN" src="https://github.com/user-attachments/assets/178c4920-16e4-4f97-b914-17219da0e6dd" />
 
