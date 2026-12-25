@@ -5,6 +5,9 @@ Hey everyone, if you liked this and would like to help out, please click the sta
 I also like the XMB, The AutoFan plugin will offer a third way to set up/load games—providing three different methods in total. (There are some technical advantages: the free memory available for plugins in the XMB is 2.5 MB, whereas in the GameOS layer, it’s 200 MB, that’s it.. I hope you all like it!
 
 
+<img width="1919" height="1078" alt="USL_DFAN3" src="https://github.com/user-attachments/assets/9ae8279b-80a2-4198-990e-1c05c4e5561d" />
+
+
 
 https://github.com/user-attachments/assets/cf20c39f-f9bb-42ee-9fb7-2db0b90512e7
 
