@@ -286,9 +286,6 @@ Extracts syscalls, NIDs, and structure layouts (LP64 / ATTRIBUTE_PRXPTR) from PS
 If any of these tools prove useful for `ps3dev` CI or PRX workflows, I would be happy to extract the core logic from our project and share it with the community. Thank you, once again, for keeping PS3 development alive!
 
 
-Check out my project here on PSX-Place, in the PS3 Plugins section.
-
-
 Best regards,
 
 Daniel Amaral
