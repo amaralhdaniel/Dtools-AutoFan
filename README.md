@@ -7,13 +7,20 @@ PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 -----------------------------------------------------------------------
 
 
+<img width="4000" height="3000" alt="Image 2026-12-28 at 23 23 17" src="https://github.com/user-attachments/assets/e127df2a-3bd0-4db4-a161-4f813d9914a9" />
+
+
+Memory Footprint: 158.1 KB on disk (161,881 B), PT_LOAD MemSz = 159.91 KB → 3 LV2 pages (192 KB)
+
+
+<img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
+
+
 <img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
 
 
 <img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/b377d56d-9d7d-4099-87c8-b418598a74ca" />
 
-
-<img width="1280" height="960" alt="Image 2026-12-27 at 16 27 18" src="https://github.com/user-attachments/assets/d401ea36-e570-4750-8537-0ac170287398" />
 
 
 
@@ -21,7 +28,7 @@ PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 The project follows the KISS philosophy...  Keep it Simple,  
 
 
-》》》 RAM usage is ~160 KB. (VSH FREE 2488kb)
+》》》 RAM usage is ~160 KB. (VSH FREE 2512kb)
 
  you only need to keep enabled the features you actually intend to use.
 
