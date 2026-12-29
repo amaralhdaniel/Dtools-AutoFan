@@ -1,0 +1,54 @@
+AutoFan Freeware License
+Copyright (c) 2026 Daniel Amaral. All rights reserved.
+
+1. What this license covers
+
+This license covers the compiled AutoFan programs inside
+AutoFan_<date>_<rev>_Installer.pkg:
+
+  - dfan_vsh.sprx, dfan_ftp.sprx, dfan_mount.sprx, dfan_xmb.sprx, artemis.sprx
+  - AutoFan UserLand (USLDFAN00)
+
+It does not cover the parts listed in section 4.
+
+2. What you may do
+
+  - Use the programs free of charge.
+  - Share the original installer package, complete and unmodified, free of
+    charge and with this license.
+
+3. What you may not do
+
+  - Sell the programs, or charge for access to them.
+  - Modify the programs, or share modified versions of them.
+  - Present the programs as your own work.
+
+4. Parts under other licenses
+
+These parts keep their own licenses, and nothing in this license limits the
+rights those licenses give you:
+
+  - The AutoFan installer program: GNU GPL v3. Its source code is in
+    _Projects_/autofan_installer. It uses the screen code and font from
+    webMAN MOD.
+  - The modified webMAN MOD, including the four fan control engines published
+    with it: GNU GPL v3. See the LICENSE file.
+  - ps2_titles.md: game names from the PCSX2 GameIndex.yaml, GNU GPL v3.
+    https://github.com/PCSX2/pcsx2
+  - ps1_titles.md and psp_titles.md: game names adapted from
+    libretro-database, CC BY-SA 4.0.
+    https://github.com/libretro/libretro-database
+  - PSL1GHT (MIT license) and Tiny3D by Hermes, used to build the UserLand
+    and the installer.
+  - Add-on packages, PS2 .CONFIG files and other third-party files included in
+    the installer belong to their authors.
+
+5. No warranty, use at your own risk
+
+The programs are provided "as is", without warranty of any kind. AutoFan
+controls the console fan and can overclock the GPU and VRAM. Wrong settings can
+freeze or damage a console. The author is not liable for any damage or data
+loss that results from using the programs.
+
+PlayStation and PS3 are trademarks of Sony Interactive Entertainment. This
+project is not affiliated with or endorsed by Sony or by the webMAN MOD authors.

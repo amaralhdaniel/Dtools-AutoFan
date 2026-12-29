@@ -1,0 +1,13 @@
+objs/
+build/
+__pycache__/
+*.o
+*.d
+*.prx
+*.sprx
+*.sym
+*.elf
+*.self
+*.pkg
+*.log
+/pkg/

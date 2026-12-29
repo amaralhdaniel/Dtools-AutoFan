@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="960" height="540" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<title>Free area of PIC1 at 1920x1080</title>
+<rect width="1920" height="1080" fill="#1b2233"/>
+<rect x="520" y="285" width="1360" height="755" fill="#1f6f4a" stroke="#6fe0a8" stroke-width="4"/>
+<rect x="768" y="392" width="1000" height="560" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="18 12"/>
+<rect width="1920" height="285" fill="#7a3340"/>
+<rect y="500" width="500" height="460" fill="#7a3340"/>
+<g fill="#ffffff" font-size="44">
+<text x="960" y="130" font-weight="bold">Clock and row of games</text><text x="960" y="190" font-size="36">y 0 to 285</text>
+<text x="250" y="700" font-weight="bold">Icon, title, Play</text><text x="250" y="755" font-size="36">x 0 to 500</text><text x="250" y="800" font-size="36">y 500 to 960</text>
+<text x="1200" y="352" font-weight="bold">Free area: x 520 to 1880, y 285 to 1040</text>
+<path d="M1140 665h120M1200 605v120" stroke="#ffd84d" stroke-width="8"/>
+<text x="1200" y="790" font-weight="bold" fill="#ffd84d">Useful center: x 1200, y 665</text>
+<text x="1268" y="880" font-weight="bold">PIC0 box</text><text x="1268" y="928" font-size="36">1000x560 at x 768, y 392</text>
+</g>
+</svg>
