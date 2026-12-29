@@ -1,19 +1,5 @@
 PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 
-<img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/5dd57358-f626-46ea-ab36-c2c3cc16ba22" />
-
-
-<img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/415163de-0639-4099-8673-5ed4c0a0733a" />
-
-
-<img width="1280" height="960" alt="Image 2026-12-27 at 16 27 18" src="https://github.com/user-attachments/assets/e5abbb1a-385b-436b-91af-0ec34703fea5" />
-
-
-
-https://github.com/user-attachments/assets/1682bae7-88b2-459e-9052-2194e3ca47e5
-
-
-
 
 -----------------------------------------------------------------------
 
