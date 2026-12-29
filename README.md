@@ -2,7 +2,13 @@
 
 Hello! This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
 
+PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
+
 -----------------------------------------------------------------------
+
+
+<img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
+
 
 <img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/b377d56d-9d7d-4099-87c8-b418598a74ca" />
 
@@ -10,12 +16,6 @@ Hello! This project focuses on preserving PS3 hardware specifically models with 
 <img width="1280" height="960" alt="Image 2026-12-27 at 16 27 18" src="https://github.com/user-attachments/assets/d401ea36-e570-4750-8537-0ac170287398" />
 
 
-<img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
-
-
------------------------------------------------------------------------
-
-PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 
 -----------------------------------------------------------------------
 The project follows the KISS philosophy...  Keep it Simple,  
