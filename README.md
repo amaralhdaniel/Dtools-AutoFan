@@ -10,7 +10,7 @@ PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 <img width="4000" height="3000" alt="Image 2026-12-28 at 23 23 17" src="https://github.com/user-attachments/assets/e127df2a-3bd0-4db4-a161-4f813d9914a9" />
 
 
-Memory Footprint: 158.1 KB on disk (161,881 B), PT_LOAD MemSz = 159.91 KB → 3 LV2 pages (192 KB)
+Memory Footprint: 3 LV2 pages (192 KB)  / PT_LOAD MemSz = 159.91 KB  / 158.1 KB on disk (161,881 B)  
 
 
 <img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
