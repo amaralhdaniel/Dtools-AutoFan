@@ -44,6 +44,8 @@ The project follows the KISS philosophy...  Keep it Simple,
 
 Yes, the name Fan Control originated here, and this is where the most time was spent
 
+Yes! The D... in Dtools comes from my name, and Fan comes from my frustration with my console getting loud and hot!
+
 Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it can reach 76°C before the fan speed increases.
 
 My target temperature is also around 70°C. You can set it to whatever you like 58°C? Sure! You’ll get the best lowest possible fan speed for your target temperature.
