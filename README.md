@@ -131,14 +131,9 @@ If you’d like to learn more or discuss this further, feel free to reach out!
 
 -----------------------------------------------------------------------
 
-See below for some of the main functions you can access with it
+You can change the region of games and movies on the console (BD region and DVD region)
 
-May I have your permission to talk about my project focused on the preservation of the PlayStation 3’s backward-compatible hardware, as well as features for quality-of-life improvements and game preservation? You can change the DVD and Blu-ray region settings on your CECHA00 model and play any game; see some of the key features below.
-
-
-AutoFan includes features like per-game clock settings (overclocking and underclocking), four different fan control options, a high-performance FTP server, Artemis functions, and PS2 auto-config (You can use it to manage files for unlocking frame rates in PS2 games), view detailed hardware configuration for your console, and much more. While these things could likely be done through other methods, this plugin brings everything together in one place.
-
-PS3 plugin for changing the region of games and movies on the console (BD region and DVD region)
+the DVD and Blu-ray region settings on your CECHA00 model and play any game; see some of the key features below.
 
 Leave the disc drive empty, install this plugin, and change the BD REGION and DVD REGION settings; the console will restart, then insert the disc into the drive and you're all set.
 
@@ -148,27 +143,17 @@ Evilnat is just the raw "OS"; the Cobra payload automatically manages settings b
 -----------------------------------------------------------------------
 
 
-<img width="1920" height="1710" alt="AUTOFAN_MODULAR_QUICK_GUIDE_LIGHT_20261223_r2" src="https://github.com/user-attachments/assets/1be69de6-8c47-48be-bf15-fdb2c9bf9b93" />
-
-
-
 The PS2 mode clock speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
          
 
 The reading and practical application of the SB (Southbridge) sensor is a key differentiator.
-The three sensors are read as floating-point values; however, Webman discards the fractional part, which resulted in a 0.9°C lag in the readings. The original sampling rate was once every 3 seconds, but I improved this to 1Hz within the main loop of the Fan Control.
+The three sensors are read as floating-point values; however, discards the fractional part, which resulted in a 0.9°C lag in the readings. The original sampling rate was once every 3 seconds, but I improved this to 1Hz within the main loop of the Fan Control.
 
 A tip before installing any fan control plugin: have you ensured good pressure between the heatsink and the Cell BE and RSX processors? Did you use some kind of shim or spacer behind the board before tightening the clamps? This is important, regardless of whether or not you've performed a "delid."
 With my fan control setup, the fan starts at 20% speed during a cold boot
 then adjusts based on the temperature of the third sensor (the SB/Southbridge sensor).
 
 Generally, with an ambient temperature between 24°C and 26°C, I see fan speeds of 24% 26% during light workloads, and 28% 31% sometimes reaching 32% or 33% during demanding gameplay. These figures come from my own tests on a CHECHA00 model.
-
-
-<img width="3508" height="3688" alt="Dtools_AutoFan" src="https://github.com/user-attachments/assets/5c99ef47-f147-4cba-a218-a6b7ed44d1b2" />
-
-
-<img width="1867" height="1649" alt="AutoFan_Logs" src="https://github.com/user-attachments/assets/dfeab4a0-bffb-4c1e-8615-79884db1b35f" />
 
 
 
@@ -186,19 +171,11 @@ The file is located at: /dev_hdd0/plugins/LOG_TEMP/AUTOFAN_CLOCKS.txt
 Whenever you launch a game, it records a line containing the current clock speeds set for (GPU in-game) and (VRAM in-game)—refer to the configuration screen mentioned above.
 
 The file follows this format:
-c.BLES00481=450;700;STREET FIGHTER Ⅳ
 
+c.BLES00481=450;700;STREET FIGHTER Ⅳ
 c.BCUS98174=400;725;The Last of Us™
 c.BCUS98232=450;700;God of War: Ascension
 c.BCES00006=450;700;MotorStorm™
-c.BCUS99247=450;700;Gran Turismo®6
-c.BCUS98229=450;700;God Of War® Collection
-c.BLUS31146=450;700;Deadpool
-c.BLUS30405=450;700;Dantes Inferno™
-c.BLUS30978=450;650;Batman: Arkham City™
-c.BLUS31183=450;700;Rayman® Legends
-c.BLUS30557=450;700;Max Payne 3
-c.BLUS31141=450;700;Call of Duty®: Black O
 c.PS1=450;700;modo PS1
 c.PS2=450;700;modo PS2
 
@@ -225,68 +202,6 @@ MULLION - CXR713 - SYS201 - K1
 
 
 
-
-
-Thank you to the PSL1GHT / ps3dev revitalization team..  especially bucanero and everyone else involved in the revival of ps3dev / PSL1GHT. The return of updated toolchains, pre-compiled versions, and active PRX support to the PS3 homebrew ecosystem makes a real difference.
-
-
-Thanks also to the RPCS3 PS3 emulator team  (Nekotekina, kd-11. elad335)
-
-
-ps3-DTOOLS AutoFan is currently being used in initial tests for the upcoming modular-based build.
-
-
-- Pre-compiled Linux toolchains:
-
-
-These allow for preliminary checks on the PowerPC architecture within Linux containers or WSL, eliminating the need to compile GCC from scratch.
-
-
-- Native PRX and prxgen support:
-
-
-Strengthens the initial validation of PRX file layouts, NIDs, and 8-byte function descriptors.
-
-
-- A clean workflow for GameOS .pkg files:
-
-
-Provides a 100% open-source, actively maintained path for our standalone installer (`EBOOT.BIN`).
-
-
-- Modernized testing environment:
-
-
-Enables the update of our lightweight PRX-loading test system, removing the dependency on obsolete toolchains from 2013.
-
-
-I am based in Brazil and have been working on this solo for some time; I humbly offer what I have developed for your review.
-
-(100% open source / contains no Sony code)
-
-
-- Utilization of the RPCS3 emulator.
-
-
-- CI executor for PRX (via RPCS3 HLE, no firmware required):
-
-
-Performs automated tests (smoke tests) for `sys_prx_load_module (480)` and `start_prepare (481)` on `.prx`/`.sprx` binaries, using the RPCS3 AppImage and control via the HLE library (`g_prx_list`). It does not require `dev_flash` and is ready for use in GitHub Actions.
-
-
-- Static auditor for PPU64 / PRX / FSELF (written entirely in Python):
-
-
-A script with no external dependencies (which unpacks FSELF files starting from offset 0x8000) capable of validating: 8-byte OPDs, 64 KB TOC limits, PT_SCE_PPURELA relocations, PPU64 stack frames (16-byte alignment + 288-byte "Red Zone"), LV2 64 KB page boundaries, and whitelists for safe VSH imports.
-
-
-- ABI compatibility checker (PSL1GHT × RPCS3):
-
-
-Extracts syscalls, NIDs, and structure layouts (LP64 / ATTRIBUTE_PRXPTR) from PSL1GHT headers and compares them against RPCS3's LV2/HLE source tables, aiming to identify discrepancies in signatures or sizes.
-
-
-If any of these tools prove useful for `ps3dev` CI or PRX workflows, I would be happy to extract the core logic from our project and share it with the community. Thank you, once again, for keeping PS3 development alive!
 
 
 Best regards,
