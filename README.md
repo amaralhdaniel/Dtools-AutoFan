@@ -32,18 +32,19 @@ The project follows the KISS philosophy...  Keep it Simple,
 
  you only need to keep enabled the features you actually intend to use.
 
-》》》 It’s highly efficient, uses minimal RAM, enables ultra-fast game loading, and features
+》》》 It’s highly efficient, uses minimal RAM, enables fast game loading, and features
 
 》》》 Fan controller with 1Hz precision and four high-performance algorithms.  ♫♫ SMOOTH OPERATOR ♫♫
 
 
-**** AutoFan doesn’t make the console’s LED on the console—whether during startup or at any other time—tends to make PS3 users nervous! It has a way of scaring people.
+》》》 AutoFan doesn’t make the console’s LED blinking during startup or at any other time tends to make PS3 users nervous! It has a way of scaring people.
 
 
 -----------------------------------------------------------------------
 
-Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it can reach 76°C before the fan speed increases.
+Yes, the name Fan Control originated here, and this is where the most time was spent
 
+Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it can reach 76°C before the fan speed increases.
 
 My target temperature is also around 70°C. You can set it to whatever you like 58°C? Sure! You’ll get the best lowest possible fan speed for your target temperature.
 
