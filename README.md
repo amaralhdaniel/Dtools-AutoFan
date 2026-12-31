@@ -4,29 +4,12 @@ Hello! This project focuses on preserving PS3 hardware specifically models with 
 
 PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 
------------------------------------------------------------------------
-
-
-<img width="4000" height="3000" alt="Image 2026-12-28 at 23 23 17" src="https://github.com/user-attachments/assets/e127df2a-3bd0-4db4-a161-4f813d9914a9" />
-
-
-Memory Footprint: 3 LV2 pages (192 KB)  / PT_LOAD MemSz = 159.91 KB  / 158.1 KB on disk (161,881 B)  
-
-
-<img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
-
-
-<img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
-
-
-<img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/b377d56d-9d7d-4099-87c8-b418598a74ca" />
-
-
-
 
 -----------------------------------------------------------------------
+
 The project follows the KISS philosophy...  Keep it Simple,  
 
+Memory Footprint: 3 LV2 pages (192 KB)  / PT_LOAD MemSz = 159.91 KB  / 158.1 KB on disk (161,881 B)  
 
 》》》 RAM usage is ~160 KB. (VSH FREE 2512kb)
 
@@ -36,15 +19,12 @@ The project follows the KISS philosophy...  Keep it Simple,
 
 》》》 Fan controller with 1Hz precision and four high-performance algorithms.  ♫♫ SMOOTH OPERATOR ♫♫
 
-
 》》》 AutoFan doesn’t make the console’s LED blinking during startup or at any other time tends to make PS3 users nervous! It has a way of scaring people.
 
 
 -----------------------------------------------------------------------
 
 Yes, the name Fan Control originated here, and this is where the most time was spent
-
-Yes! The D... in Dtools comes from my name, and Fan comes from my frustration with my console getting loud and hot!
 
 Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it can reach 76°C before the fan speed increases.
 
@@ -117,7 +97,7 @@ The current algorithms are:
 -----------------------------------------------------------------------
 
 
-AutoFan plugin utilizes all 9 of the Syscon’s DUT tables (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
+AutoFan utilizes the Syscon’s DUT table (plus the dummy table), but it doesn’t rely on simple, fixed 10-step curves.
 
 While those are certainly practical and well-defined, my approach employs four different closed-loop algorithms, 
 
@@ -130,6 +110,24 @@ in fact, I would argue that it yields better results than the fan control system
 If you’d like to learn more or discuss this further, feel free to reach out!
 
 -----------------------------------------------------------------------
+
+
+
+<img width="4000" height="3000" alt="Image 2026-12-28 at 23 23 17" src="https://github.com/user-attachments/assets/e127df2a-3bd0-4db4-a161-4f813d9914a9" />
+
+
+
+<img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
+
+
+<img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
+
+
+<img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/b377d56d-9d7d-4099-87c8-b418598a74ca" />
+
+
+-----------------------------------------------------------------------
+
 
 You can change the region of games and movies on the console (BD region and DVD region)
 
