@@ -57,6 +57,24 @@ The downside of using fixed steps is that you can't keep the fan speed as low as
 
 》》》  modify the Syscon EEPROM via UART with a new DUT table (TempU, TempD, etc.)... well, most people don’t have access to that.
 
+
+
+-----------------------------------------------------------------------
+
+Pillars:
+
+1- Ambient temperature / base temperature: 
+The fan blows air at the ambient temperature of the space surrounding the console onto the heatsink. Do not keep your console enclosed in shelves that lack proper ventilation.
+
+2- Maintenance / (delid), thermal paste, and adjustment of the heatsink’s pressure against the chips (e.g., using shims between the back of the board and the mounting clips): *** Often, the  delid procedure is overrated it’s really not all that significant.
+
+3- Fan control: The reality is that the original Syscon profile is quite permissive regarding heat; it allows the console to get hot before it begins to increase the fan speed.
+
+4- Game load / running applications: The power consumption of a FAT model  is ~167 watts while in the XMB, and roughly ~215 watts while running a game
+
+
+
+
 Please feel free to ask questions or suggest new features!
 
 
