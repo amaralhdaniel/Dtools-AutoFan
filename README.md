@@ -156,7 +156,7 @@ Daniel Amaral
 -----------------------------------------------------------------------
 
 
-<img width="4000" height="3000" alt="20261231_020650" src="https://github.com/user-attachments/assets/d87a7a91-1c12-49d5-8e41-d796588021a8" />
+<img width="4000" height="3000" alt="20261231_022106" src="https://github.com/user-attachments/assets/facf1950-db9b-43b6-88df-55cae610036b" />
 
 
 <img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
