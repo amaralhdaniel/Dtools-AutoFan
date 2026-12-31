@@ -159,10 +159,13 @@ Daniel Amaral
 <img width="4000" height="3000" alt="20261231_022106" src="https://github.com/user-attachments/assets/facf1950-db9b-43b6-88df-55cae610036b" />
 
 
+
 <img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
 
 
+
 <img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
+
 
 
 <img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/b377d56d-9d7d-4099-87c8-b418598a74ca" />
