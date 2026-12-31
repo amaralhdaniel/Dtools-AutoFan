@@ -9,7 +9,7 @@ PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 
 The project follows the KISS philosophy...  Keep it Simple,  
 
-The plugin allocates 2 64KB Lv2 pages, for a current total of 128KB. The allocation is fixed per page, Is it possible to do it with just 1 64KB page? Yes, creating a separate build for each engine is possible.  
+The plugin allocates 2 64KB Lv2 pages, for a current total of 128KB. The Memory allocation is fixed per page, Is it possible to do it with just 1 64KB page? Yes, creating a separate build for each engine is possible.  
 
 》》》 RAM usage is 128 KB. (VSH FREE 2576kb)
 
