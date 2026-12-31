@@ -1,6 +1,6 @@
 -----------------------------------------------------------------------
 
-Hello! This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
+This project focuses on preserving PS3 hardware specifically models with backward compatibility, though it works on all versions.
 
 PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 
@@ -22,9 +22,9 @@ Memory Footprint: 3 LV2 pages (192 KB)  / PT_LOAD MemSz = 159.91 KB  / 158.1 KB 
 》》》 AutoFan doesn’t make the console’s LED blinking during startup or at any other time tends to make PS3 users nervous! It has a way of scaring people.
 
 
------------------------------------------------------------------------
+The PS3 has 256 MB of main RAM (XDR), but while a game is running, only about 2.5 MB (~1%) remains accessible to the VSH for .sprx plugins (it is prudent to leave a margin of ~10%, or 256 KB, free, leaving approximately 2.25 MB of usable space).
 
-Yes, the name Fan Control originated here, and this is where the most time was spent
+-----------------------------------------------------------------------
 
 Here’s the reality: the factory Syscon on the CECHA model runs very hot.. it can reach 76°C before the fan speed increases.
 
@@ -109,22 +109,6 @@ in fact, I would argue that it yields better results than the fan control system
 
 If you’d like to learn more or discuss this further, feel free to reach out!
 
------------------------------------------------------------------------
-
-
-
-<img width="4000" height="3000" alt="Image 2026-12-28 at 23 23 17" src="https://github.com/user-attachments/assets/e127df2a-3bd0-4db4-a161-4f813d9914a9" />
-
-
-
-<img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
-
-
-<img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
-
-
-<img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/b377d56d-9d7d-4099-87c8-b418598a74ca" />
-
 
 -----------------------------------------------------------------------
 
@@ -141,7 +125,7 @@ Evilnat is just the raw "OS"; the Cobra payload automatically manages settings b
 -----------------------------------------------------------------------
 
 
-The PS2 mode clock speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
+The PS2 mode Fan speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
          
 
 The reading and practical application of the SB (Southbridge) sensor is a key differentiator.
@@ -151,45 +135,10 @@ A tip before installing any fan control plugin: have you ensured good pressure b
 With my fan control setup, the fan starts at 20% speed during a cold boot
 then adjusts based on the temperature of the third sensor (the SB/Southbridge sensor).
 
-Generally, with an ambient temperature between 24°C and 26°C, I see fan speeds of 24% 26% during light workloads, and 28% 31% sometimes reaching 32% or 33% during demanding gameplay. These figures come from my own tests on a CHECHA00 model.
-
-
-
-Rigorous management of RAM usage is vital because the console lacks virtual memory (swap); if an .sprx file exhausts this small allocation, any native system action, such as opening the XMB while in-game or displaying a trophy, will fail, causing the console to freeze instantly.
-
-
-The PS3 has 256 MB of main RAM (XDR), but while a game is running, only about 2.5 MB (~1%) remains accessible to the VSH for .sprx plugins (it is prudent to leave a margin of ~10%, or 256 KB, free, leaving approximately 2.25 MB of usable space).
-
-In general, careful PS3 owners know they need to use some form of temperature management; many use Webman (though many, unaware of the consequences, install multiple plugins, which consumes the console's limited memory). My Fan Control project will evolve into a modular design that uses as little RAM as possible, around 220 KB for the Fan Control itself.
-
-The PS2 mode clock speed is calculated automatically based on the target temperature set in the interface; you can edit it if you wish.
 
 If you would like to have different overclock settings for each game, you can use the "Per-game Clock" feature. I have removed the configuration screen as a safety precaution... only modify this if you know what you are doing.
 The file is located at: /dev_hdd0/plugins/LOG_TEMP/AUTOFAN_CLOCKS.txt
-Whenever you launch a game, it records a line containing the current clock speeds set for (GPU in-game) and (VRAM in-game)—refer to the configuration screen mentioned above.
-
-The file follows this format:
-
-c.BLES00481=450;700;STREET FIGHTER Ⅳ
-c.BCUS98174=400;725;The Last of Us™
-c.BCUS98232=450;700;God of War: Ascension
-c.BCES00006=450;700;MotorStorm™
-c.PS1=450;700;modo PS1
-c.PS2=450;700;modo PS2
-
-You can edit GPU-clock and VRAM-clock and save the file. When you click the [SAVE] button in the webman, it will re-enable the file.
-
-You can choose between 4 fan control options, each with a different algorithm.
-
-
-FLC – Fuzzy Logic Control: Simply put, an algorithm widely used in data center cooling systems.
-
-PID – Proportional-Integral-Derivative: Used in Linux servers.
-
-PLI – Piecewise Linear Interpolation: Utilizes your console's original Syscon Duty tables, interpolated based on the temperature "target" value selected in the interface.
-
-TSM – Thermal State Machine: Systematic and methodical; it performs the fewest fan speed adjustments and reversals. It features a more complex logic, which required the most development time, and includes code that has persisted across several versions.
-
+Whenever you launch a game, it records a line containing the current clock speeds set for (GPU in-game) and (VRAM in-game)
 
 
 
@@ -199,12 +148,25 @@ Hardware: CECHA00 - COK14 - CEL90 - RSX90/B03
 MULLION - CXR713 - SYS201 - K1
 
 
-
-
-
 Best regards,
 
 Daniel Amaral
+
+
+-----------------------------------------------------------------------
+
+
+
+<img width="4000" height="3000" alt="Image 2026-12-28 at 23 23 17" src="https://github.com/user-attachments/assets/e127df2a-3bd0-4db4-a161-4f813d9914a9" />
+
+
+<img width="1280" height="960" alt="Image 2026-12-28 at 23 23 15" src="https://github.com/user-attachments/assets/01fe1aaa-127b-48db-92df-34d03dc6c2b2" />
+
+
+<img width="2976" height="1704" alt="USL_DFAN-1-4" src="https://github.com/user-attachments/assets/af4d4fef-5376-454b-af11-e25c48729d35" />
+
+
+<img width="1374" height="920" alt="Screenshot_20261227_044516_Video Player jpg" src="https://github.com/user-attachments/assets/b377d56d-9d7d-4099-87c8-b418598a74ca" />
 
 
 
