@@ -9,7 +9,7 @@ PS3 Fan control, per-game GPU/VRAM clocks, FTP and ISO mounting  (CFW or HEN)
 
 The project follows the KISS philosophy...  Keep it Simple,  
 
-The plugin allocates 3 64KB Lv2 pages, for a current total of 192KB. The allocation is fixed per page, and there is currently some leftover space. Is it possible to go back to two pages? Yes. Is it possible to do it with just 1 64KB page? Yes only the isolated Fan Control feature is running.  
+The plugin allocates 3 64KB Lv2 pages, for a current total of 192KB. The allocation is fixed per page, and there is currently some leftover space. Is it possible to go back to 2 pages? Yes. Is it possible to do it with just 1 64KB page? Yes only the isolated Fan Control feature is running.  
 
 》》》 RAM usage is ~160 KB. (VSH FREE 2512kb)
 
